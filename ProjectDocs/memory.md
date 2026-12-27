@@ -514,9 +514,10 @@ should still be reviewed for representation: it includes a Black mother and
 baby, an older adult, and Asian or East Asian clinicians. Real team or
 patient photos should only be used with explicit consent.
 
-An original SVG illustration was also added for the English and French Infusions
-pages (`assets/img/infusions-illustration.svg`). It depicts a clinician and
-patient during infusion care without representing any real person or clinic.
+A user-generated image was added for the English and French Infusions pages
+(`assets/img/infusions-generated.jpg`). It depicts a clinician and patient
+during infusion care. It should not be presented as a real photograph of
+NorthWay staff or patients.
 
 ## Next things likely to happen
 
