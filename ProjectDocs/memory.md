@@ -555,6 +555,14 @@ interest and does not imply confirmed availability or appointments. Team pages
 redirect or explain that profiles will be added after recruitment. No building
 or staff photographs are presented as current NorthWay assets.
 
+**2026-12-27 — Careers removed.** Client asked to drop Careers entirely (page,
+tab, application form, `/api/careers` + multer, the "Job applications" privacy
+line) and the "View Career Opportunities" hero/About/Team buttons. The home
+hero now has one button, Enroll Now (`heroSection` secondary is optional).
+"Book an Appointment" stays hidden (client confirmed). `careers.html` and
+`team.html` now redirect to `about.html`. Nav: Walk-Ins, Clinic Services,
+Infusions, Policies, About Us + Enroll Now CTA.
+
 ## Next things likely to happen
 
 - Finish the backend registration endpoint + wire the frontend form to it.

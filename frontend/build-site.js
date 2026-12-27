@@ -44,7 +44,6 @@ const T = {
       ["clinic-services.html", "Clinic Services"],
       ["infusions.html", "Infusions"],
       ...(SHOW_PHARMACY ? [["pharmacy-services.html", "Pharmacy Services"]] : []),
-      ["careers.html", "Careers"],
       ["policies.html", "Policies"],
       ["about.html", "About Us"],
       ["enroll-now.html", "Enroll Now"]
@@ -68,7 +67,6 @@ const T = {
       ["clinic-services.html", "Nos services"],
       ["infusions.html", "Perfusions"],
       ...(SHOW_PHARMACY ? [["pharmacy-services.html", "Services de la pharmacie"]] : []),
-      ["careers.html", "Carrières"],
       ["policies.html", "Politiques"],
       ["about.html", "À propos"],
       ["enroll-now.html", "S'inscrire"]
@@ -256,7 +254,7 @@ function heroSection({ h1, lede, primary, secondary, image }) {
       ${lede ? `<p class="lede">${lede}</p>` : ""}
       <div class="btn-row">
         <a class="btn btn-primary" href="${primary.href}">${primary.label}</a>
-        <a class="btn btn-secondary" href="${secondary.href}">${secondary.label}</a>
+        ${secondary ? `<a class="btn btn-secondary" href="${secondary.href}">${secondary.label}</a>` : ""}
       </div>
     </div>`;
   const media = image
@@ -298,8 +296,7 @@ pagesEn.index = {
   body: `
 ${heroSection({
   h1: "Cornwall's Family Clinic",
-  primary: { href: "careers.html", label: "View Career Opportunities" },
-  secondary: { href: "enroll-now.html", label: "Enroll Now" }
+  primary: { href: "enroll-now.html", label: "Enroll Now" }
 })}
 
 <div class="trust-strip">
@@ -535,73 +532,6 @@ ${pageHeader("Walk-Ins", "Appointment required for walk-in visits.")}
 `
 };
 
-pagesEn.careers = {
-  title: "Careers",
-  metaDesc: "Join the NorthWay Clinics team in Cornwall, Ontario. Physicians and clinical staff welcome to apply.",
-  body: `
-<!-- INTERNAL NOTE: structure modelled on the client's other site (maplecures.ca).
-     Roles/offer list are a draft — confirm with the client. Pharmacist roles are
-     left out while pharmacy is hidden (SHOW_PHARMACY). -->
-${pageHeader("Join the NorthWay Team", "We'd love to connect.")}
-<section class="reveal">
-  <div class="container">
-    <p>We're building a bilingual community clinic that values excellence and compassion. We proudly welcome physicians moving to Ontario.</p>
-    <div class="card-grid" style="margin-top:24px;">
-      <div class="card">
-        <div class="icon-badge b-accent">${ICONS.stethoscope}</div>
-        <h3>Hiring Physicians</h3>
-        <p>Family Physicians / GPs<br>Medical Specialists<br>Locums welcome<br>International Medical Graduates welcome</p>
-      </div>
-      <div class="card">
-        <div class="icon-badge b-accent2">${ICONS.person}</div>
-        <h3>What We Offer</h3>
-        <p>Flexible scheduling<br>Smooth onboarding for physicians moving to Ontario<br>Collaborative team culture<br>A bilingual, welcoming community</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="reveal" id="apply">
-  <div class="container">
-    <h2>Application Form</h2>
-    <p class="form-note">Or email your resume to <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>.</p>
-    <form class="stack" id="careers-form" novalidate>
-      <div class="field"><label for="c-name">Full name</label><input type="text" id="c-name" name="fullName" required autocomplete="name"></div>
-      <div class="field"><label for="c-email">Email</label><input type="email" id="c-email" name="email" required autocomplete="email"></div>
-      <div class="field"><label for="c-phone">Phone</label><input type="tel" id="c-phone" name="phone" required autocomplete="tel"></div>
-      <div class="field">
-        <label for="c-pos">Position</label>
-        <select id="c-pos" name="position" required>
-          <option value="">Select a position</option>
-          <option>Family Physician / GP</option>
-          <option>Medical Specialist</option>
-          <option>Locum</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="c-type">Position type</label>
-        <select id="c-type" name="positionType" required>
-          <option value="">Select position type</option>
-          <option>Full Time</option>
-          <option>Part Time</option>
-          <option>Volunteer</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="c-resume">Resume (PDF or Word, up to 5 MB)</label>
-        <input type="file" id="c-resume" name="resume" accept=".pdf,.doc,.docx" required>
-      </div>
-      <div class="field"><label for="c-comments">Additional comments</label><textarea id="c-comments" name="comments" rows="4"></textarea></div>
-      <button type="submit" class="btn btn-primary">Submit Application</button>
-    </form>
-    <div class="callout info" id="careers-confirmation" hidden><h3>Thank you</h3><p>We've received your application and will be in touch if there's a fit.</p></div>
-    <div class="callout warn" id="careers-error" hidden><p>Something went wrong. Please try again, or email your resume instead.</p></div>
-  </div>
-</section>
-`
-};
-
 pagesEn.infusions = {
   title: "Iron Infusions",
   metaDesc: "Prescribed iron infusions at NorthWay Clinics in Cornwall, Ontario. Your doctor faxes or emails a referral and we call you to book.",
@@ -701,7 +631,6 @@ ${pageHeader("Our Team", "Physician and clinician recruitment is in progress.")}
     <div class="callout info">
       <h2>Team profiles will be added after recruitment</h2>
       <p>NorthWay Clinics is developing its Cornwall team. Individual physician and staff profiles will be published only after names, credentials and participation are confirmed.</p>
-      <a class="btn btn-primary" href="careers.html">Explore Career Opportunities</a>
     </div>
   </div>
 </section>
@@ -718,7 +647,6 @@ ${pageHeader("About Us", "The people behind NorthWay — and how to find us.")}
     <div class="hero-text">
       <!-- TODO: replace with the real practice story once provided -->
       <p>Your family doctor, close to home.</p>
-      <a class="btn btn-secondary" href="careers.html">View Career Opportunities</a>
     </div>
     <div class="hero-media hero-media--tall">
       <div class="photo-frame">
@@ -797,9 +725,6 @@ ${pageHeader("Privacy Policy", "How we use your information.")}
     <h3>How it's used</h3>
     <p>Staff review it to confirm your registration and book your first visit.</p>
 
-    <h3>Job applications</h3>
-    <p>If you apply for a job, we collect the details and resume you submit, only to consider your application.</p>
-
     <h3>Booking</h3>
     <p>Appointments are booked through Medeo, our scheduling partner.</p>
 
@@ -821,8 +746,7 @@ pagesFr.index = {
   body: `
 ${heroSection({
   h1: "La clinique familiale de Cornwall",
-  primary: { href: "careers.html", label: "Voir les possibilités de carrière" },
-  secondary: { href: "enroll-now.html", label: "S'inscrire" }
+  primary: { href: "enroll-now.html", label: "S'inscrire" }
 })}
 
 <div class="trust-strip">
@@ -1057,73 +981,6 @@ ${pageHeader("Visites le jour même", "Rendez-vous requis pour les visites le jo
 `
 };
 
-pagesFr.careers = {
-  title: "Carrières",
-  metaDesc: "Joignez-vous à l'équipe des Cliniques NorthWay à Cornwall, en Ontario. Médecins et personnel clinique bienvenus.",
-  body: `
-<!-- INTERNAL NOTE: structure modelled on the client's other site (maplecures.ca).
-     Roles/offer list are a draft — confirm with the client. Pharmacist roles are
-     left out while pharmacy is hidden (SHOW_PHARMACY). -->
-${pageHeader("Joignez-vous à l'équipe NorthWay", "Nous aimerions faire votre connaissance.")}
-<section class="reveal">
-  <div class="container">
-    <p>Nous bâtissons une clinique communautaire bilingue qui valorise l'excellence et la compassion. Nous accueillons avec plaisir les médecins qui s'installent en Ontario.</p>
-    <div class="card-grid" style="margin-top:24px;">
-      <div class="card">
-        <div class="icon-badge b-accent">${ICONS.stethoscope}</div>
-        <h3>Médecins recherchés</h3>
-        <p>Médecins de famille / omnipraticiens<br>Médecins spécialistes<br>Remplaçants bienvenus<br>Diplômés internationaux en médecine bienvenus</p>
-      </div>
-      <div class="card">
-        <div class="icon-badge b-accent2">${ICONS.person}</div>
-        <h3>Ce que nous offrons</h3>
-        <p>Horaires flexibles<br>Intégration facilitée pour les médecins qui s'installent en Ontario<br>Culture d'équipe collaborative<br>Une communauté bilingue et accueillante</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="reveal" id="apply">
-  <div class="container">
-    <h2>Formulaire de candidature</h2>
-    <p class="form-note">Ou envoyez votre CV par courriel à <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>.</p>
-    <form class="stack" id="careers-form" novalidate>
-      <div class="field"><label for="c-name">Nom complet</label><input type="text" id="c-name" name="fullName" required autocomplete="name"></div>
-      <div class="field"><label for="c-email">Courriel</label><input type="email" id="c-email" name="email" required autocomplete="email"></div>
-      <div class="field"><label for="c-phone">Téléphone</label><input type="tel" id="c-phone" name="phone" required autocomplete="tel"></div>
-      <div class="field">
-        <label for="c-pos">Poste</label>
-        <select id="c-pos" name="position" required>
-          <option value="">Choisir un poste</option>
-          <option>Médecin de famille / omnipraticien</option>
-          <option>Médecin spécialiste</option>
-          <option>Remplaçant</option>
-          <option>Autre</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="c-type">Type de poste</label>
-        <select id="c-type" name="positionType" required>
-          <option value="">Choisir le type de poste</option>
-          <option>Temps plein</option>
-          <option>Temps partiel</option>
-          <option>Bénévole</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="c-resume">CV (PDF ou Word, 5 Mo maximum)</label>
-        <input type="file" id="c-resume" name="resume" accept=".pdf,.doc,.docx" required>
-      </div>
-      <div class="field"><label for="c-comments">Commentaires additionnels</label><textarea id="c-comments" name="comments" rows="4"></textarea></div>
-      <button type="submit" class="btn btn-primary">Envoyer la candidature</button>
-    </form>
-    <div class="callout info" id="careers-confirmation" hidden><h3>Merci</h3><p>Nous avons bien reçu votre candidature et vous contacterons si votre profil correspond.</p></div>
-    <div class="callout warn" id="careers-error" hidden><p>Une erreur est survenue. Veuillez réessayer ou envoyer votre CV par courriel.</p></div>
-  </div>
-</section>
-`
-};
-
 pagesFr.infusions = {
   title: "Perfusions de fer",
   metaDesc: "Perfusions de fer sur ordonnance aux Cliniques NorthWay à Cornwall, en Ontario. Votre médecin nous envoie une demande par télécopieur ou par courriel, et nous vous appelons.",
@@ -1218,7 +1075,6 @@ ${pageHeader("Notre équipe", "Le recrutement des médecins et des cliniciens es
     <div class="callout info">
       <h2>Les profils seront ajoutés après le recrutement</h2>
       <p>Les Cliniques NorthWay constituent leur équipe à Cornwall. Les profils individuels ne seront publiés qu'après confirmation des noms, des titres professionnels et de la participation.</p>
-      <a class="btn btn-primary" href="careers.html">Voir les possibilités de carrière</a>
     </div>
   </div>
 </section>
@@ -1235,7 +1091,6 @@ ${pageHeader("À propos de nous", "Les gens derrière NorthWay — et comment no
     <div class="hero-text">
       <!-- TODO: replace with the real practice story once provided -->
       <p>Votre médecin de famille, près de chez vous.</p>
-      <a class="btn btn-secondary" href="careers.html">Voir les possibilités de carrière</a>
     </div>
     <div class="hero-media hero-media--tall">
       <div class="photo-frame">
@@ -1314,9 +1169,6 @@ ${pageHeader("Politique de confidentialité", "Comment nous utilisons vos rensei
     <h3>Utilisation</h3>
     <p>Notre personnel les examine pour confirmer votre inscription et réserver votre première visite.</p>
 
-    <h3>Candidatures</h3>
-    <p>Si vous postulez à un emploi, nous recueillons les renseignements et le CV que vous soumettez, uniquement pour étudier votre candidature.</p>
-
     <h3>Réservation</h3>
     <p>Les rendez-vous sont réservés via Medeo, notre partenaire de planification.</p>
 
@@ -1342,7 +1194,8 @@ function writeSite() {
   // still lands somewhere useful, instead of a straight 404.
   const RETIRED_REDIRECTS = {
     "register.html": "enroll-now.html",
-    "team.html": "careers.html",
+    "team.html": "about.html",
+    "careers.html": "about.html",
     "urgent-care.html": "walk-ins.html#urgent-care",
     "long-term-care.html": "clinic-services.html",
     "pharmacy-services.html": "clinic-services.html",
