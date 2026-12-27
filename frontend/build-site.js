@@ -283,8 +283,8 @@ pagesEn.index = {
   metaDesc: "A new family clinic for Cornwall, Ontario, at 111 Montreal Rd. Family medicine, walk-in visits by appointment, and iron infusions, in English and French.",
   body: `
 <!-- Home page, redesigned 2026-12-27 (design pass, client-approved brief):
-     never state that the clinic is not open (Guriqbal Singh, 2026-12-27:
-     no "opening soon", "before we open", "when we open"); client's own stock photos; the
+     never state that the clinic is not open (Guriqbal Singh, 2026-12-27; see
+     Rules.md "Clinic status wording"); client's own stock photos; the
      no-show ribbon moved to the Policies page. Eight sections, each one
      answering one question. Keep copy short (Rules.md §2). -->
 <section class="hero-feature">
