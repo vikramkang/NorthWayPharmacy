@@ -489,6 +489,10 @@ and email info@northwayclinics.ca replace the `[PHONE NUMBER]` / `[EMAIL ADDRESS
 placeholders everywhere (header, footer, contact blocks, forms, policies, EN+FR).
 Same value in both languages.
 
+**2026-12-27 — No-show fee.** Client set the no-show fee to $50 CAD (was the
+$80 copied from maplecures.ca). One constant, `NO_SHOW_FEE` in `build-site.js`,
+feeds the ribbon on every page and the Policies page (EN "$50", FR "50 $").
+
 ## Next things likely to happen
 
 - Finish the backend registration endpoint + wire the frontend form to it.

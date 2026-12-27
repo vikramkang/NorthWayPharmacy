@@ -70,8 +70,8 @@ these rules win over convenience or speed.
   `RETIRED_REDIRECTS`. Ask whether a new page can be a section of an existing
   one before adding another nav item. (Hamburger menu kicks in below 1040px.)
 - **Policies page** (`policies.html`): Late Cancellation & No-Show (fee in
-  `NO_SHOW_FEE`, currently $80 / 24h notice, taken from the client's other site
-  maplecures.ca — **confirm for NorthWay**) and Respectful Environment (generic
+  `NO_SHOW_FEE`, currently $50 CAD / 24h notice — fee confirmed by the client
+  2026-12-27; the 24h notice period still came from maplecures.ca) and Respectful Environment (generic
   draft wording, needs client approval). A Prescription Refill policy is not
   included while pharmacy is hidden.
 - **Hours:** Mon–Sat 12:00 pm – 8:00 pm, Sunday closed. Hours appear in the

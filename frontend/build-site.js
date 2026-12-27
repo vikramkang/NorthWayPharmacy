@@ -26,8 +26,8 @@ const BUILD_ID = Date.now().toString(36); // cache-buster so browsers fetch the 
 // Note: hero/trust-strip wording is clinic-only; review it when re-enabling.
 const SHOW_PHARMACY = false;
 // No-show policy details (shown in the scrolling ribbon + Policies page).
-// Source: client's other site (maplecures.ca) — confirm the amount/notice for NorthWay.
-const NO_SHOW_FEE = { en: "$80", fr: "80 $" };
+// Fee confirmed by the client 2026-12-27. The 24h notice period came from maplecures.ca.
+const NO_SHOW_FEE = { en: "$50", fr: "50 $" };
 const SITE_ORIGIN = "https://vikramkang.github.io/NorthWayPharmacy";
 
 // ---------------------------------------------------------------------
