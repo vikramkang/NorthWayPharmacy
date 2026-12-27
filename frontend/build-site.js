@@ -296,7 +296,8 @@ pagesEn.index = {
   body: `
 ${heroSection({
   h1: "Cornwall's Family Clinic",
-  primary: { href: "enroll-now.html", label: "Enroll Now" }
+  primary: { href: "enroll-now.html", label: "Enroll Now" },
+  image: { src: "../assets/img/home-reception.jpg", alt: "A NorthWay staff member helping a patient at the reception desk" }
 })}
 
 <div class="trust-strip">
@@ -746,7 +747,8 @@ pagesFr.index = {
   body: `
 ${heroSection({
   h1: "La clinique familiale de Cornwall",
-  primary: { href: "enroll-now.html", label: "S'inscrire" }
+  primary: { href: "enroll-now.html", label: "S'inscrire" },
+  image: { src: "../assets/img/home-reception.jpg", alt: "Un membre du personnel de NorthWay aide une patiente à la réception" }
 })}
 
 <div class="trust-strip">
