@@ -563,6 +563,20 @@ hero now has one button, Enroll Now (`heroSection` secondary is optional).
 `team.html` now redirect to `about.html`. Nav: Walk-Ins, Clinic Services,
 Infusions, Policies, About Us + Enroll Now CTA.
 
+**2026-12-27 — Home page design pass.** Ran the design-taste-frontend skill
+(audit at 1440/390/1024/768/320; style draw "feature": photo with a corner
+for type). Client brief: home page first; status "opening soon", no date;
+client's own stock photos allowed (captioned "Stock photo"); no medical
+facts; no-show ribbon off every page (fee stays on Policies + home "Hours and
+fees"). New home structure, EN+FR: hero (title + Enroll Now + reception
+photo) -> trust strip -> full-bleed arrival band -> family medicine split ->
+"Choose the care you need" list -> "Walk-in visits need an appointment"
+(navy band) -> "Hours and fees" -> "Getting here" (map + Route 7) -> "Enroll
+before we open". New CSS under "Home page (design pass)" in style.css; ribbon
+CSS/JS/markup removed; top bar phone + EN|FR right-aligned; the current
+language is now a <span>, not a "#" link. Fonts, colors, 18px body and the
+no-animation policy unchanged. Inner pages not touched yet.
+
 ## Next things likely to happen
 
 - Finish the backend registration endpoint + wire the frontend form to it.

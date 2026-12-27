@@ -25,7 +25,7 @@ const BUILD_ID = Date.now().toString(36); // cache-buster so browsers fetch the 
 // Pharmacy Services page (+ Long-Term Care section), nav item and home card.
 // Note: hero/trust-strip wording is clinic-only; review it when re-enabling.
 const SHOW_PHARMACY = false;
-// No-show policy details (shown in the scrolling ribbon + Policies page).
+// No-show policy details (shown on the Policies page and the home page "Hours and fees").
 // Fee confirmed by the client 2026-12-27. The 24h notice period came from maplecures.ca.
 const NO_SHOW_FEE = { en: "$50", fr: "50 $" };
 const SITE_ORIGIN = "https://vikramkang.github.io/NorthWayPharmacy";
@@ -55,8 +55,6 @@ const T = {
     footerAddress: "111 Montreal Rd, Cornwall, ON K6H 1B2",
     privacy: "Privacy Policy",
     rights: "NorthWay Clinics. All rights reserved.",
-    ribbon: (fee) => `Please note: cancellations with less than 24 hours’ notice, or missed appointments without prior notice, may be subject to a ${fee} no-show fee.`,
-    ribbonLink: "View policy", ribbonPause: "Pause", ribbonPlay: "Play", ribbonLabel: "Important notice",
     skip: "Skip to main content"
   },
   fr: {
@@ -78,8 +76,6 @@ const T = {
     footerAddress: "111 Montreal Rd, Cornwall, ON K6H 1B2",
     privacy: "Politique de confidentialité",
     rights: "Cliniques NorthWay. Tous droits réservés.",
-    ribbon: (fee) => `Veuillez noter que toute annulation faite moins de 24 heures à l’avance, ou tout rendez-vous manqué sans préavis, peut entraîner des frais de ${fee} pour absence.`,
-    ribbonLink: "Voir la politique", ribbonPause: "Pause", ribbonPlay: "Lecture", ribbonLabel: "Avis important",
     skip: "Passer au contenu principal"
   }
 };
@@ -165,21 +161,13 @@ function layout({ lang, slug, title, metaDesc, body }) {
 
 <div class="topbar">
   <div class="container">
-    <div style="display:flex; align-items:center; gap:18px;">
+    <div class="topbar-right">
       <a href="tel:${t.phone.replace(/[^0-9+]/g, "") || "#"}">${t.phone}</a>
       <span class="lang-toggle"></span>
     </div>
   </div>
 </div>
 
-<div class="ribbon" role="region" aria-label="${t.ribbonLabel}">
-  <div class="ribbon-viewport">
-  <div class="ribbon-track" id="ribbon-track">
-    ${[0,1,2,3].map(i => `<span class="ribbon-item"${i ? ' aria-hidden="true"' : ""}>${t.ribbon(NO_SHOW_FEE[lang])} <a href="policies.html#late-cancellation"${i ? ' tabindex="-1"' : ""}>${t.ribbonLink}</a></span>`).join("\n    ")}
-  </div>
-  </div>
-  <button type="button" class="ribbon-pause" id="ribbon-pause" aria-pressed="false" data-pause="${t.ribbonPause}" data-play="${t.ribbonPlay}">${t.ribbonPause}</button>
-</div>
 
 <header class="site-header">
   <div class="container header-inner">
@@ -244,7 +232,7 @@ function fixLangToggle(html, lang, slug) {
   const otherHref = "../" + (lang === "en" ? "fr" : "en") + "/" + slug + ".html";
   const selfLabel = lang === "en" ? "EN" : "FR";
   const otherLabel = lang === "en" ? "FR" : "EN";
-  const block = `<span class="lang-toggle"><a href="#" class="current" aria-current="true">${selfLabel}</a> | <a href="${otherHref}">${otherLabel}</a></span>`;
+  const block = `<span class="lang-toggle"><span class="current" aria-current="true">${selfLabel}</span> | <a href="${otherHref}">${otherLabel}</a></span>`;
   return html.replace(/<span class="lang-toggle"><\/span>/, block);
 }
 
@@ -292,53 +280,107 @@ const pagesEn = {};
 
 pagesEn.index = {
   title: "Home",
-  metaDesc: "Family medicine, walk-in and urgent care, and bilingual care in Cornwall, Ontario.",
+  metaDesc: "A new family clinic for Cornwall, Ontario, opening soon at 111 Montreal Rd. Family medicine, walk-in visits by appointment, and iron infusions, in English and French.",
   body: `
-${heroSection({
-  h1: "Cornwall's Family Clinic",
-  primary: { href: "enroll-now.html", label: "Enroll Now" },
-  image: { src: "../assets/img/home-reception.jpg", alt: "A NorthWay staff member helping a patient at the reception desk" }
-})}
+<!-- Home page, redesigned 2026-12-27 (design pass, client-approved brief):
+     status "opening soon" with no date; client's own stock photos; the
+     no-show ribbon moved to the Policies page. Eight sections, each one
+     answering one question. Keep copy short (Rules.md §2). -->
+<section class="hero-feature">
+  <div class="container hero-feature-grid">
+    <div class="hero-feature-text">
+      <h1>A new family clinic for Cornwall</h1>
+      <p class="lede">Opening soon at 111 Montreal Rd. Enroll now and we will contact you when we open.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="enroll-now.html">Enroll Now</a></div>
+    </div>
+    <figure class="hero-feature-media">
+      <div class="photo-frame"><img src="../assets/img/home-reception.jpg" alt="A receptionist greeting a patient at a clinic front desk" width="1400" height="513"></div>
+      <figcaption>Stock photo</figcaption>
+    </figure>
+  </div>
+</section>
 
 <div class="trust-strip">
   <div class="container trust-strip-row">
     <span class="trust-item">${ICONS.person} Licensed physicians &amp; clinicians</span>
     <span class="trust-item">${ICONS.bilingual} Bilingual: English &amp; French</span>
-    <span class="trust-item">${ICONS.stethoscope} Same-day walk-in care</span>
-    <span class="trust-item">${ICONS.pin} Serving Cornwall, ON</span>
+    <span class="trust-item">${ICONS.stethoscope} Walk-in visits by appointment</span>
+    <span class="trust-item">${ICONS.pin} 111 Montreal Rd, Cornwall</span>
   </div>
 </div>
 
-<section class="reveal">
-  <div class="container">
-    <h2>What we offer</h2>
-    <div class="card-grid">
-      ${card(ICONS.stethoscope,"b-accent", "Family &amp; Walk-In Clinic", null, "clinic-services.html")}
-      ${card(ICONS.cross,"b-accent2", "Walk-Ins &amp; Urgent Care", null, "walk-ins.html")}
-      ${card(ICONS.droplet,"b-accent", "Iron Infusions", null, "infusions.html")}
-      ${SHOW_PHARMACY ? card(ICONS.pill,"b-accent2", "Pharmacy Services", null, "pharmacy-services.html") : ""}
-      ${card(ICONS.bilingual,"b-accent2", "Bilingual Service", null, null)}
+<section class="home-band reveal">
+  <figure>
+    <img src="../assets/img/clinic-consultation.jpg" alt="A physician shaking hands with a patient in a consultation room" loading="lazy" width="1400" height="809">
+    <figcaption><strong>Montreal Road, Cornwall.</strong> The clinic is beside the Montreal Rd. &amp; Lawrence bus stop. Stock photo.</figcaption>
+  </figure>
+</section>
+
+<section class="home-split reveal">
+  <div class="container home-split-grid">
+    <div class="home-split-text">
+      <h2>Family medicine, close to home</h2>
+      <p>Check-ups, chronic care, and referrals with a family physician.</p>
+      <p><a href="clinic-services.html">Clinic Services</a></p>
     </div>
+    <div class="photo-frame home-split-media"><img src="../assets/img/family-physician.jpg" alt="A family physician checking on a baby held by a smiling parent" loading="lazy" width="1400" height="912"></div>
   </div>
 </section>
 
-<section class="reveal">
+<section class="home-choice reveal">
   <div class="container">
-    <div class="strip">
-      <div class="block"><h3>Hours</h3><p>Mon–Sat: 12 pm – 8 pm<br>Sunday: Closed</p></div>
-      <div class="block"><h3>Location</h3><p>111 Montreal Rd, Cornwall, ON K6H 1B2</p></div>
-      <div class="block"><h3>Phone</h3><p><a href="tel:+16476731718">+1 647 673 1718</a></p></div>
-      <div class="block"><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2" target="_blank" rel="noopener">Get Directions</a></div>
-    </div>
+    <h2>Choose the care you need</h2>
+    <ul class="home-list">
+      <li><a href="clinic-services.html">Family &amp; Walk-In Clinic</a><span>Ongoing care from a family physician.</span></li>
+      <li><a href="walk-ins.html">Walk-Ins &amp; Urgent Care</a><span>Same-day visits by appointment. Call first.</span></li>
+      <li><a href="infusions.html">Iron Infusions</a><span>By prescription from your doctor.</span></li>
+    </ul>
   </div>
 </section>
 
-<section class="reveal">
+<section class="home-access reveal">
   <div class="container">
-    <div class="callout info">
-      <h2>New here?</h2>
-      <p>Registering takes about a minute.</p>
+    <h2>Walk-in visits need an appointment</h2>
+    <p>Call <a href="tel:+16476731718">+1 647 673 1718</a> first to check same-day availability. We serve you in English or French.</p>
+  </div>
+</section>
+
+<section class="home-timing reveal">
+  <div class="container home-timing-grid">
+    <h2>Hours and fees</h2>
+    <dl>
+      <div><dt>Monday – Saturday</dt><dd>12:00 pm – 8:00 pm</dd></div>
+      <div><dt>Sunday</dt><dd>Closed</dd></div>
+      <div><dt>Missed appointments</dt><dd>${NO_SHOW_FEE.en} no-show fee with less than 24 hours’ notice. <a href="policies.html#late-cancellation">Policies</a></dd></div>
+      <div><dt>Iron infusions</dt><dd>The infusion fee is not covered by OHIP. <a href="infusions.html#fees">Infusion fees</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="home-map reveal">
+  <div class="container home-map-grid">
+    <div class="home-map-text">
+      <h2>Getting here</h2>
+      <p>111 Montreal Rd, Cornwall, ON K6H 1B2.</p>
+      <p>By bus: Cornwall Transit Route 7 — Montreal, stop Montreal Rd. &amp; Lawrence (Port Theatre).</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2" target="_blank" rel="noopener">Get Directions</a>
+        <a class="btn btn-secondary" href="https://waytogo.cornwall.ca/" target="_blank" rel="noopener">Plan a Transit Trip</a>
+      </div>
+    </div>
+    <div class="map-frame"><iframe title="Map showing NorthWay Clinics at 111 Montreal Rd, Cornwall, Ontario K6H 1B2" src="https://www.google.com/maps?q=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  </div>
+</section>
+
+<section class="home-visit reveal">
+  <div class="container home-visit-grid">
+    <div>
+      <h2>Enroll before we open</h2>
+      <p>Registering takes about a minute. We contact you when the clinic opens.</p>
+    </div>
+    <div class="home-visit-action">
       <a class="btn btn-primary" href="enroll-now.html">Enroll Now</a>
+      <p class="hint">Questions? Call <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
     </div>
   </div>
 </section>
@@ -743,53 +785,105 @@ const pagesFr = {};
 
 pagesFr.index = {
   title: "Accueil",
-  metaDesc: "Médecine familiale, soins le jour même et soins bilingues à Cornwall, en Ontario.",
+  metaDesc: "Une nouvelle clinique familiale à Cornwall, en Ontario, qui ouvre bientôt au 111 Montreal Rd. Médecine familiale, visites sans rendez-vous préalable sur rendez-vous, et perfusions de fer, en français et en anglais.",
   body: `
-${heroSection({
-  h1: "La clinique familiale de Cornwall",
-  primary: { href: "enroll-now.html", label: "S'inscrire" },
-  image: { src: "../assets/img/home-reception.jpg", alt: "Un membre du personnel de NorthWay aide une patiente à la réception" }
-})}
+<!-- Traduction de travail, non certifiée — voir Rules.md §2. Même structure
+     que la page anglaise. -->
+<section class="hero-feature">
+  <div class="container hero-feature-grid">
+    <div class="hero-feature-text">
+      <h1>Une nouvelle clinique familiale à Cornwall</h1>
+      <p class="lede">Ouverture bientôt au 111 Montreal Rd. Inscrivez-vous maintenant et nous vous contacterons à l'ouverture.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="enroll-now.html">S'inscrire</a></div>
+    </div>
+    <figure class="hero-feature-media">
+      <div class="photo-frame"><img src="../assets/img/home-reception.jpg" alt="Une réceptionniste accueille une patiente au comptoir d'une clinique" width="1400" height="513"></div>
+      <figcaption>Photo de banque d'images</figcaption>
+    </figure>
+  </div>
+</section>
 
 <div class="trust-strip">
   <div class="container trust-strip-row">
     <span class="trust-item">${ICONS.person} Médecins et cliniciens agréés</span>
     <span class="trust-item">${ICONS.bilingual} Bilingue : français et anglais</span>
-    <span class="trust-item">${ICONS.stethoscope} Visites le jour même</span>
-    <span class="trust-item">${ICONS.pin} Au service de Cornwall, ON</span>
+    <span class="trust-item">${ICONS.stethoscope} Visites le jour même sur rendez-vous</span>
+    <span class="trust-item">${ICONS.pin} 111 Montreal Rd, Cornwall</span>
   </div>
 </div>
 
-<section class="reveal">
-  <div class="container">
-    <h2>Nos services</h2>
-    <div class="card-grid">
-      ${card(ICONS.stethoscope,"b-accent", "Clinique familiale et visites le jour même", null, "clinic-services.html")}
-      ${card(ICONS.cross,"b-accent2", "Visites le jour même et urgences", null, "walk-ins.html")}
-      ${card(ICONS.droplet,"b-accent", "Perfusions de fer", null, "infusions.html")}
-      ${SHOW_PHARMACY ? card(ICONS.pill,"b-accent2", "Services de pharmacie", null, "pharmacy-services.html") : ""}
-      ${card(ICONS.bilingual,"b-accent2", "Service bilingue", null, null)}
+<section class="home-band reveal">
+  <figure>
+    <img src="../assets/img/clinic-consultation.jpg" alt="Un médecin serre la main d'un patient dans une salle de consultation" loading="lazy" width="1400" height="809">
+    <figcaption><strong>Montreal Road, Cornwall.</strong> La clinique est à côté de l'arrêt d'autobus Montreal Rd. &amp; Lawrence. Photo de banque d'images.</figcaption>
+  </figure>
+</section>
+
+<section class="home-split reveal">
+  <div class="container home-split-grid">
+    <div class="home-split-text">
+      <h2>La médecine familiale, près de chez vous</h2>
+      <p>Examens, suivi des maladies chroniques et orientations avec un médecin de famille.</p>
+      <p><a href="clinic-services.html">Nos services</a></p>
     </div>
+    <div class="photo-frame home-split-media"><img src="../assets/img/family-physician.jpg" alt="Une médecin de famille examine un bébé tenu par un parent souriant" loading="lazy" width="1400" height="912"></div>
   </div>
 </section>
 
-<section class="reveal">
+<section class="home-choice reveal">
   <div class="container">
-    <div class="strip">
-      <div class="block"><h3>Heures</h3><p>Lun–Sam : 12 h – 20 h<br>Dimanche : fermé</p></div>
-      <div class="block"><h3>Emplacement</h3><p>111 Montreal Rd, Cornwall, ON K6H 1B2</p></div>
-      <div class="block"><h3>Téléphone</h3><p><a href="tel:+16476731718">+1 647 673 1718</a></p></div>
-      <div class="block"><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2" target="_blank" rel="noopener">Obtenir l'itinéraire</a></div>
-    </div>
+    <h2>Choisissez les soins dont vous avez besoin</h2>
+    <ul class="home-list">
+      <li><a href="clinic-services.html">Clinique familiale et visites le jour même</a><span>Un suivi continu avec un médecin de famille.</span></li>
+      <li><a href="walk-ins.html">Visites le jour même et urgences</a><span>Visites le jour même sur rendez-vous. Appelez d'abord.</span></li>
+      <li><a href="infusions.html">Perfusions de fer</a><span>Sur ordonnance de votre médecin.</span></li>
+    </ul>
   </div>
 </section>
 
-<section class="reveal">
+<section class="home-access reveal">
   <div class="container">
-    <div class="callout info">
-      <h2>Nouveau ici?</h2>
-      <p>L'inscription prend environ une minute.</p>
+    <h2>Visites le jour même : sur rendez-vous</h2>
+    <p>Appelez d'abord le <a href="tel:+16476731718">+1 647 673 1718</a> pour connaître les disponibilités du jour. Nous vous servons en français ou en anglais.</p>
+  </div>
+</section>
+
+<section class="home-timing reveal">
+  <div class="container home-timing-grid">
+    <h2>Heures et frais</h2>
+    <dl>
+      <div><dt>Lundi – Samedi</dt><dd>12 h – 20 h</dd></div>
+      <div><dt>Dimanche</dt><dd>Fermé</dd></div>
+      <div><dt>Rendez-vous manqués</dt><dd>Frais de ${NO_SHOW_FEE.fr} pour absence si l'avis est donné moins de 24 heures à l'avance. <a href="policies.html#late-cancellation">Politiques</a></dd></div>
+      <div><dt>Perfusions de fer</dt><dd>Les frais de perfusion ne sont pas couverts par l'Assurance-santé de l'Ontario (OHIP). <a href="infusions.html#fees">Frais de perfusion</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="home-map reveal">
+  <div class="container home-map-grid">
+    <div class="home-map-text">
+      <h2>Comment nous trouver</h2>
+      <p>111 Montreal Rd, Cornwall (Ontario) K6H 1B2.</p>
+      <p>En autobus : itinéraire 7 — Montreal de Cornwall Transit, arrêt Montreal Rd. &amp; Lawrence (Port Theatre).</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2" target="_blank" rel="noopener">Obtenir l'itinéraire</a>
+        <a class="btn btn-secondary" href="https://waytogo.cornwall.ca/" target="_blank" rel="noopener">Planifier un trajet</a>
+      </div>
+    </div>
+    <div class="map-frame"><iframe title="Carte montrant les Cliniques NorthWay au 111 Montreal Rd, Cornwall (Ontario) K6H 1B2" src="https://www.google.com/maps?q=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  </div>
+</section>
+
+<section class="home-visit reveal">
+  <div class="container home-visit-grid">
+    <div>
+      <h2>Inscrivez-vous avant l'ouverture</h2>
+      <p>L'inscription prend environ une minute. Nous vous contactons à l'ouverture de la clinique.</p>
+    </div>
+    <div class="home-visit-action">
       <a class="btn btn-primary" href="enroll-now.html">S'inscrire</a>
+      <p class="hint">Des questions? Appelez le <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
     </div>
   </div>
 </section>

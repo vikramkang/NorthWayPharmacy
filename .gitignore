@@ -22,3 +22,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.tmp
+
+# Design-skill audit output (screenshots, reports)
+.taste-skill/

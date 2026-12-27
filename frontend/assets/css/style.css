@@ -89,7 +89,8 @@ a:focus, button:focus, input:focus, textarea:focus, select:focus {
   border-radius: 999px;
   font-weight: 600;
 }
-.lang-toggle a {
+.topbar-right { display: flex; align-items: center; gap: 18px; margin-left: auto; }
+.lang-toggle a, .lang-toggle .current {
   display: inline-block;
   padding: 10px 8px;   /* >=44px tall hit area */
   font-weight: 700;
@@ -511,41 +512,6 @@ footer.site-footer li a { display: inline-block; padding: 10px 0; }  /* 44px hit
   .card:hover, .provider-card:hover, .btn-primary:hover, .btn-secondary:hover { transform: none; }
 }
 
-/* ---------- No-show notice ribbon ----------
-   Scrolling announcement (client request). Safeguards (WCAG 2.2.2): visible
-   Pause button, pauses on hover/focus, and is static (no motion) when the
-   visitor prefers reduced motion. */
-.ribbon {
-  display: flex; align-items: center;
-  background: var(--accent); color: #fff;
-  font-size: 15px; font-weight: 600;
-  overflow: hidden;
-}
-.ribbon-viewport { flex: 1 1 auto; min-width: 0; overflow: hidden; }
-.ribbon-track {
-  display: flex;
-  white-space: nowrap;
-  width: max-content;
-  animation: ribbonScroll 60s linear infinite;
-}
-.ribbon:hover .ribbon-track, .ribbon:focus-within .ribbon-track, .ribbon.is-paused .ribbon-track { animation-play-state: paused; }
-.ribbon-item { padding: 10px 40px 10px 0; }
-.ribbon-item::after { content: "•"; margin-left: 40px; opacity: 0.7; }
-.ribbon a { color: #fff; text-decoration: underline; }
-.ribbon-pause {
-  flex: 0 0 auto; margin: 0 12px; min-height: 36px; padding: 4px 14px;
-  background: var(--accent-dark); color: #fff; font: inherit; font-weight: 700; font-size: 14px;
-  border: 1px solid rgba(255,255,255,0.6); border-radius: 999px; cursor: pointer;
-  position: relative; z-index: 1;
-}
-.ribbon-pause:hover { background: #000; }
-@keyframes ribbonScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .ribbon-track { animation: none; width: auto; flex-wrap: wrap; white-space: normal; padding: 0 16px; }
-  .ribbon-viewport { overflow: visible; }
-  .ribbon-item[aria-hidden="true"], .ribbon-item::after, .ribbon-pause { display: none; }
-  .ribbon-item { padding: 10px 0; }
-}
 
 /* ---------- Info card (Walk-Ins contact/hours) ---------- */
 .info-card {
@@ -588,3 +554,87 @@ footer.site-footer li a { display: inline-block; padding: 10px 0; }  /* 44px hit
 .map-frame { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); margin: 14px 0; }
 .map-frame iframe { display: block; width: 100%; height: 380px; border: 0; }
 @media (max-width: 640px) { .map-frame iframe { height: 300px; } }
+
+/* ---------- Home page (design pass 2026-12-27) ----------
+   One subject per section, photo and words side by side on desktop,
+   photo above words on phones. No new colors: brand purple, navy, paper. */
+.hero-feature { padding: 36px 0 0; background: linear-gradient(160deg, var(--accent-light) 0%, var(--bg) 70%); }
+.hero-feature-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 0 40px; }
+.hero-feature-text { padding: 0 0 48px; }
+.hero-feature h1 { font-size: clamp(32px, 3.1vw, 44px); line-height: 1.1; color: var(--accent-dark); margin: 0 0 16px; font-weight: 800; text-wrap: balance; }
+.hero-feature p.lede { font-size: 20px; color: var(--ink-soft); max-width: 36ch; margin: 0; }
+.hero-feature .btn-row { margin-top: 26px; }
+html[lang="fr"] .hero-feature h1 { font-size: clamp(30px, 2.7vw, 38px); }
+.hero-feature-media { margin: 0; position: relative; }
+.hero-feature-media .photo-frame { height: clamp(320px, 34vw, 460px); border-radius: var(--radius) var(--radius) 0 0; box-shadow: none; }
+.hero-feature-media img { object-position: 70% center; }
+.hero-feature-media figcaption { position: absolute; left: 12px; bottom: 10px; font-size: 13px; color: #fff; background: rgba(14, 31, 90, 0.6); padding: 3px 10px; border-radius: 999px; }
+@media (max-width: 860px) {
+  .hero-feature { padding-top: 0; }
+  .hero-feature-grid { grid-template-columns: 1fr; gap: 0; }
+  .hero-feature-media { order: -1; margin: 0 -24px; }
+  .hero-feature-media .photo-frame { height: clamp(220px, 56vw, 340px); border-radius: 0; }
+  .hero-feature-media img { object-position: 60% center; }
+  .hero-feature-text { padding: 28px 0 40px; }
+  .hero-feature h1 { font-size: 32px; }
+}
+@media (max-width: 360px) { .hero-feature h1, html[lang="fr"] .hero-feature h1 { font-size: 28px; } }
+
+.home-band { padding: 0; }
+.home-band figure { margin: 0; position: relative; }
+.home-band img { width: 100%; height: clamp(240px, 38vw, 460px); object-fit: cover; object-position: center 40%; display: block; filter: saturate(1.06) contrast(1.03); }
+.home-band figcaption { position: absolute; left: max(24px, calc((100% - var(--max)) / 2 + 24px)); bottom: 28px; max-width: 420px; background: var(--card); color: var(--ink); padding: 16px 20px; border-radius: var(--radius); box-shadow: var(--shadow-lift); font-size: 16px; line-height: 1.5; }
+.home-band figcaption strong { color: var(--accent-dark); }
+@media (max-width: 640px) {
+  .home-band figcaption { position: static; max-width: none; margin: 0 24px; transform: translateY(-20px); }
+}
+
+.home-split { padding: 56px 0 32px; }
+.home-split-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: center; }
+.home-split-text h2 { font-size: clamp(26px, 2.6vw, 34px); margin: 0 0 14px; }
+.home-split-text p { font-size: 19px; margin: 0 0 12px; max-width: 40ch; }
+.home-split-media { height: clamp(320px, 38vw, 520px); }
+.home-split-media img { object-position: 62% 28%; }
+@media (max-width: 760px) {
+  .home-split-grid { grid-template-columns: 1fr; gap: 20px; }
+  .home-split-media { order: -1; height: clamp(200px, 52vw, 300px); }
+}
+
+.home-choice { padding: 32px 0 48px; }
+.home-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.home-list li { display: grid; grid-template-columns: minmax(200px, 2fr) 3fr; gap: 6px 28px; align-items: baseline; padding: 18px 22px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.home-list a { font-family: Poppins, "Segoe UI", system-ui, sans-serif; font-weight: 700; font-size: 20px; color: var(--accent-dark); text-decoration: none; }
+.home-list a:hover, .home-list a:focus-visible { color: var(--accent); text-decoration: underline; }
+.home-list span { color: var(--ink-soft); }
+@media (max-width: 640px) { .home-list li { grid-template-columns: 1fr; } }
+
+.home-access { padding: 48px 0; background: var(--accent-dark); color: #fff; }
+.home-access h2 { color: #fff; font-size: clamp(28px, 3.2vw, 40px); max-width: 22ch; margin: 0 0 18px; line-height: 1.15; }
+.home-access p { font-size: 19px; max-width: 46ch; margin: 0 0 0 auto; color: #E8ECF8; }
+.home-access a { color: #fff; font-weight: 700; }
+@media (min-width: 761px) { .home-access p { margin-left: 30%; } }
+@media (max-width: 360px) { .home-access h2 { font-size: 26px; } }
+
+.home-timing { padding: 56px 0; }
+.home-timing-grid { display: grid; grid-template-columns: 4fr 7fr; gap: 24px 40px; align-items: start; }
+.home-timing h2 { margin: 0; }
+.home-timing dl { margin: 0; display: grid; gap: 18px; }
+.home-timing dl > div { display: grid; grid-template-columns: minmax(160px, 1fr) 2fr; gap: 4px 20px; }
+.home-timing dt { font-weight: 700; color: var(--accent-dark); }
+.home-timing dd { margin: 0; color: var(--ink); }
+@media (max-width: 760px) { .home-timing-grid { grid-template-columns: 1fr; } .home-timing dl > div { grid-template-columns: 1fr; } }
+
+.home-map { padding: 24px 0 56px; }
+.home-map-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.home-map .map-frame { margin: 0; }
+.home-map .map-frame iframe { height: 340px; }
+.home-map-text p { margin: 0 0 10px; }
+@media (max-width: 760px) { .home-map .map-frame iframe { height: 280px; } }
+
+.home-visit { padding: 56px 0 72px; background: var(--accent-light); }
+.home-visit-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: center; }
+.home-visit h2 { font-size: clamp(28px, 3.2vw, 40px); margin: 0 0 12px; line-height: 1.15; }
+.home-visit p { margin: 0; font-size: 19px; max-width: 40ch; }
+.home-visit-action { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.home-visit-action .hint { font-size: 16px; color: var(--ink-soft); }
+@media (max-width: 760px) { .home-visit-grid { grid-template-columns: 1fr; } }

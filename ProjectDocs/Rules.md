@@ -70,13 +70,20 @@ these rules win over convenience or speed.
   `RETIRED_REDIRECTS`. Ask whether a new page can be a section of an existing
   one before adding another nav item. (Hamburger menu kicks in below 1100px;
   the French desktop nav has ~15px to spare, so re-measure it after any nav change.)
+- **No scrolling ribbon.** The site-wide no-show ribbon was removed in the
+  2026-12-27 design pass (client decision). The fee lives on the Policies page
+  and in the home page "Hours and fees" list only.
 - **Policies page** (`policies.html`): Late Cancellation & No-Show (fee in
   `NO_SHOW_FEE`, currently $50 CAD / 24h notice — fee confirmed by the client
   2026-12-27; the 24h notice period still came from maplecures.ca) and Respectful Environment (generic
   draft wording, needs client approval). A Prescription Refill policy is not
   included while pharmacy is hidden.
 - **Hours:** Mon–Sat 12:00 pm – 8:00 pm, Sunday closed. Hours appear in the
-  footer, home strip, and About Us table (EN + FR) — change all together.
+  footer, the home page "Hours and fees" list, and the About Us table (EN + FR)
+  — change all together.
+- **Home page status:** "opening soon", no date (client decision 2026-12-27).
+  The hero, trust strip and last section say so; do not add a date or month
+  without the client.
 - **Internal/engineering notes are HTML comments, never on-page boxes.**
   Anything meant for a future developer or for compliance review ("this is a
   placeholder," "pending sign-off," "coming soon") goes in a `<!-- -->`
