@@ -280,17 +280,18 @@ const pagesEn = {};
 
 pagesEn.index = {
   title: "Home",
-  metaDesc: "A new family clinic for Cornwall, Ontario, opening soon at 111 Montreal Rd. Family medicine, walk-in visits by appointment, and iron infusions, in English and French.",
+  metaDesc: "A new family clinic for Cornwall, Ontario, at 111 Montreal Rd. Family medicine, walk-in visits by appointment, and iron infusions, in English and French.",
   body: `
 <!-- Home page, redesigned 2026-12-27 (design pass, client-approved brief):
-     status "opening soon" with no date; client's own stock photos; the
+     never state that the clinic is not open (Guriqbal Singh, 2026-12-27:
+     no "opening soon", "before we open", "when we open"); client's own stock photos; the
      no-show ribbon moved to the Policies page. Eight sections, each one
      answering one question. Keep copy short (Rules.md §2). -->
 <section class="hero-feature">
   <div class="container hero-feature-grid">
     <div class="hero-feature-text">
       <h1>A new family clinic for Cornwall</h1>
-      <p class="lede">Opening soon at 111 Montreal Rd. Enroll now and we will contact you when we open.</p>
+      <p class="lede">Family medicine at 111 Montreal Rd. Enroll now and we will contact you about the next step.</p>
       <div class="btn-row"><a class="btn btn-primary" href="enroll-now.html">Enroll Now</a></div>
     </div>
     <figure class="hero-feature-media">
@@ -376,8 +377,8 @@ pagesEn.index = {
 <section class="home-visit reveal">
   <div class="container home-visit-grid">
     <div>
-      <h2>Enroll before we open</h2>
-      <p>Registering takes about a minute. We contact you when the clinic opens.</p>
+      <h2>Enroll as a new patient</h2>
+      <p>Registering takes about a minute. We contact you about the next step.</p>
     </div>
     <div class="home-visit-action">
       <a class="btn btn-primary" href="enroll-now.html">Enroll Now</a>
@@ -786,7 +787,7 @@ const pagesFr = {};
 
 pagesFr.index = {
   title: "Accueil",
-  metaDesc: "Une nouvelle clinique familiale à Cornwall, en Ontario, qui ouvre bientôt au 111 Montreal Rd. Médecine familiale, visites sans rendez-vous préalable sur rendez-vous, et perfusions de fer, en français et en anglais.",
+  metaDesc: "Une nouvelle clinique familiale à Cornwall, en Ontario, au 111 Montreal Rd. Médecine familiale, visites sans rendez-vous préalable sur rendez-vous, et perfusions de fer, en français et en anglais.",
   body: `
 <!-- Traduction de travail, non certifiée — voir Rules.md §2. Même structure
      que la page anglaise. -->
@@ -794,7 +795,7 @@ pagesFr.index = {
   <div class="container hero-feature-grid">
     <div class="hero-feature-text">
       <h1>Une nouvelle clinique familiale à Cornwall</h1>
-      <p class="lede">Ouverture bientôt au 111 Montreal Rd. Inscrivez-vous maintenant et nous vous contacterons à l'ouverture.</p>
+      <p class="lede">Médecine familiale au 111 Montreal Rd. Inscrivez-vous maintenant et nous vous contacterons pour la suite.</p>
       <div class="btn-row"><a class="btn btn-primary" href="enroll-now.html">S'inscrire</a></div>
     </div>
     <figure class="hero-feature-media">
@@ -880,8 +881,8 @@ pagesFr.index = {
 <section class="home-visit reveal">
   <div class="container home-visit-grid">
     <div>
-      <h2>Inscrivez-vous avant l'ouverture</h2>
-      <p>L'inscription prend environ une minute. Nous vous contactons à l'ouverture de la clinique.</p>
+      <h2>Inscrivez-vous comme nouveau patient</h2>
+      <p>L'inscription prend environ une minute. Nous vous contactons pour la suite.</p>
     </div>
     <div class="home-visit-action">
       <a class="btn btn-primary" href="enroll-now.html">S'inscrire</a>

@@ -81,9 +81,11 @@ these rules win over convenience or speed.
 - **Hours:** Mon–Sat 12:00 pm – 8:00 pm, Sunday closed. Hours appear in the
   footer, the home page "Hours and fees" list, and the About Us table (EN + FR)
   — change all together.
-- **Home page status:** "opening soon", no date (client decision 2026-12-27).
-  The hero, trust strip and last section say so; do not add a date or month
-  without the client.
+- **Clinic status wording:** never state explicitly that the clinic is not
+  open — no "opening soon", "before we open", "when we open", "pre-opening"
+  (Guriqbal Singh, 2026-12-27). Say what the clinic offers and what happens
+  after enrollment ("we contact you about the next step"). Do not add an
+  opening date or month without the client.
 - **Internal/engineering notes are HTML comments, never on-page boxes.**
   Anything meant for a future developer or for compliance review ("this is a
   placeholder," "pending sign-off," "coming soon") goes in a `<!-- -->`

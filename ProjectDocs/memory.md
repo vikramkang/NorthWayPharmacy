@@ -577,6 +577,14 @@ CSS/JS/markup removed; top bar phone + EN|FR right-aligned; the current
 language is now a <span>, not a "#" link. Fonts, colors, 18px body and the
 no-animation policy unchanged. Inner pages not touched yet.
 
+**2026-12-27 — No "not open" wording.** Guriqbal Singh: never add text that
+explicitly says the clinic is not open. Home page "Opening soon…" lede and
+"Enroll before we open" section reworded (EN+FR) to "Family medicine at 111
+Montreal Rd. Enroll now and we will contact you about the next step." /
+"Enroll as a new patient". Rule added to Rules.md. Still on the Enroll Now
+page (Guriqbal's own copy): lede "Pre-opening patient registration interest."
+— flagged to the client, not changed.
+
 ## Next things likely to happen
 
 - Finish the backend registration endpoint + wire the frontend form to it.
