@@ -514,6 +514,10 @@ should still be reviewed for representation: it includes a Black mother and
 baby, an older adult, and Asian or East Asian clinicians. Real team or
 patient photos should only be used with explicit consent.
 
+An original SVG illustration was also added for the English and French Infusions
+pages (`assets/img/infusions-illustration.svg`). It depicts a clinician and
+patient during infusion care without representing any real person or clinic.
+
 ## Next things likely to happen
 
 - Finish the backend registration endpoint + wire the frontend form to it.

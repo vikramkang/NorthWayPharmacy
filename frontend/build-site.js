@@ -641,6 +641,7 @@ pagesEn.infusions = {
      email. A referral carries health information (Rules.md §1), so it never
      goes through this website. -->
 ${pageHeader("Iron Infusions", "By prescription, here in Cornwall.")}
+${photoBand("../assets/img/infusions-illustration.svg", "Original illustration of an inclusive clinic consultation and infusion care")}
 <section class="reveal">
   <div class="container">
     <h2>How it works</h2>
@@ -1166,6 +1167,7 @@ pagesFr.infusions = {
 <!-- INTERNAL NOTE: working French translation, not certified — needs a
      review pass (Rules.md §2). Same open items as the English page. -->
 ${pageHeader("Perfusions de fer", "Sur ordonnance, ici à Cornwall.")}
+${photoBand("../assets/img/infusions-illustration.svg", "Illustration originale d'une consultation inclusive et de soins par perfusion")}
 <section class="reveal">
   <div class="container">
     <h2>Comment ça fonctionne</h2>
