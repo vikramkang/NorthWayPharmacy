@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prendre rendez-vous — NorthWay Clinics</title>
-<meta name="description" content="Inscrivez-vous comme nouveau patient ou prenez rendez-vous en ligne grâce à Medeo.">
+<meta name="description" content="Prenez rendez-vous pour les patients actuels des Cliniques NorthWay.">
 <meta name="robots" content="noindex, nofollow"><!-- temporary demo domain — remove once the real launch domain is live -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Prendre rendez-vous — NorthWay Clinics">
-<meta property="og:description" content="Inscrivez-vous comme nouveau patient ou prenez rendez-vous en ligne grâce à Medeo.">
+<meta property="og:description" content="Prenez rendez-vous pour les patients actuels des Cliniques NorthWay.">
 <meta property="og:image" content="https://vikramkang.github.io/NorthWayPharmacy/assets/img/home-reception.jpg">
 <meta property="og:url" content="https://vikramkang.github.io/NorthWayPharmacy/fr/book-appointment.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,7 +18,7 @@
 <link rel="alternate icon" href="../assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <meta name="theme-color" content="#662B85">
-<link rel="stylesheet" href="../assets/css/style.css?v=my6dc034">
+<link rel="stylesheet" href="../assets/css/style.css?v=my6fzkmq">
 </head>
 <body>
 <a class="skip-link" href="#main">Passer au contenu principal</a>
@@ -61,6 +61,7 @@
             <li><a href="careers.html">Carrières</a></li>
             <li><a href="policies.html">Politiques</a></li>
             <li><a href="about.html">À propos</a></li>
+            <li><a href="enroll-now.html" class="nav-cta">S'inscrire</a></li>
             <li><a href="book-appointment.html" class="nav-cta" aria-current="page">Prendre rendez-vous</a></li>
       </ul>
     </nav>
@@ -69,86 +70,16 @@
 
 <main id="main">
 
-<div class="page-header"><div class="container"><h1>Prendre rendez-vous</h1><p class="lede">Nouveau ou déjà patient — commencez ici.</p></div></div>
-
+<div class="page-header"><div class="container"><h1>Prendre rendez-vous</h1><p class="lede">Pour les patients actuels de NorthWay.</p></div></div>
 <section class="reveal">
   <div class="container">
-    <h2>Nouveau patient</h2>
-    <div class="form-note">Environ une minute. On s'occupe du reste.</div>
-
-    <form class="stack" id="register-form" novalidate>
-      <div class="field">
-        <label for="reg-for">Pour qui est-ce?</label>
-        <select id="reg-for" name="registeringFor" required>
-          <option value="">Choisir une option</option>
-          <option value="self">Moi-même</option>
-          <option value="dependent">Mon enfant ou une personne à charge</option>
-        </select>
-        <p class="hint">Un parent ou tuteur doit inscrire un enfant.</p>
-      </div>
-
-      <div class="field">
-        <label for="full-name">Nom complet</label>
-        <input type="text" id="full-name" name="fullName" required autocomplete="name">
-      </div>
-
-      <fieldset>
-        <legend>Genre</legend>
-        <div class="radio-row">
-          <label><input type="radio" name="gender" value="female"> Femme</label>
-          <label><input type="radio" name="gender" value="male"> Homme</label>
-          <label><input type="radio" name="gender" value="other"> Autre</label>
-        </div>
-      </fieldset>
-
-      <div class="field">
-        <label for="phone">Numéro de téléphone</label>
-        <input type="tel" id="phone" name="phone" required autocomplete="tel">
-      </div>
-
-      <div class="field">
-        <label for="email">Adresse courriel</label>
-        <input type="email" id="email" name="email" required autocomplete="email">
-      </div>
-
-      <div class="field">
-        <label for="address">Adresse résidentielle</label>
-        <input type="text" id="address" name="address" required autocomplete="street-address">
-      </div>
-
-      <div class="field">
-        <label for="pref-lang">Langue préférée</label>
-        <select id="pref-lang" name="preferredLanguage">
-          <option value="fr">Français</option>
-          <option value="en">English</option>
-        </select>
-      </div>
-
-      <div class="field consent">
-        <input type="checkbox" id="consent" name="consent" required>
-        <label for="consent">Vous pouvez me contacter par téléphone, courriel ou texto.</label>
-      </div>
-
-      <button type="submit" class="btn btn-primary">Soumettre l'inscription</button>
-      <p class="hint" id="form-error" hidden>Une erreur est survenue. Appelez le <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
-    </form>
-
-    <div class="callout info" id="form-confirmation" hidden>
-      <h2>Merci</h2>
-      <p>Nous communiquerons avec vous sous peu pour votre premier rendez-vous.</p>
+    <div class="card" style="max-width:620px;">
+      <h2>Réservation en ligne</h2>
+      <p>Les rendez-vous sont pris via Medeo. Le lien de réservation en direct apparaîtra ici une fois connecté.</p>
+      <a class="btn btn-primary" href="#" aria-disabled="true">Réservation Medeo — bientôt disponible</a>
+      <p class="hint" style="margin-top:20px;">Besoin d'aide pour réserver? Appelez le <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
     </div>
-  </div>
-</section>
-
-<section class="reveal">
-  <div class="container">
-    <h2>Patient existant</h2>
-    <div class="card" style="max-width:520px;">
-      <p>Réservez en ligne avec Medeo.</p>
-      <a class="btn btn-primary" href="#">Ouvrir Medeo</a>
-      <!-- TODO: replace with the practice's live Medeo booking URL before launch -->
-    </div>
-    <p class="hint" style="margin-top:20px;">Besoin de soins urgents? <a href="walk-ins.html#urgent-care">Voyez quoi faire</a>.</p>
+    <p class="hint" style="margin-top:20px;">Nouveau chez NorthWay? <a href="enroll-now.html">Inscrivez-vous</a>. Besoin de soins urgents? <a href="walk-ins.html#urgent-care">Voyez quoi faire</a>.</p>
   </div>
 </section>
 
@@ -164,6 +95,7 @@
       <div>
         <h4>Liens rapides</h4>
         <ul>
+          <li><a href="enroll-now.html">S'inscrire</a></li>
           <li><a href="book-appointment.html">Prendre rendez-vous</a></li>
           <li><a href="walk-ins.html">Visites le jour même</a></li>
           <li><a href="clinic-services.html">Nos services</a></li>

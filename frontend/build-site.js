@@ -47,6 +47,7 @@ const T = {
       ["careers.html", "Careers"],
       ["policies.html", "Policies"],
       ["about.html", "About Us"],
+      ["enroll-now.html", "Enroll Now"],
       ["book-appointment.html", "Book an Appointment"]
     ],
     footerHours: "Hours",
@@ -73,6 +74,7 @@ const T = {
       ["careers.html", "Carrières"],
       ["policies.html", "Politiques"],
       ["about.html", "À propos"],
+      ["enroll-now.html", "S'inscrire"],
       ["book-appointment.html", "Prendre rendez-vous"]
     ],
     footerHours: "Heures d'ouverture",
@@ -137,7 +139,7 @@ function layout({ lang, slug, title, metaDesc, body }) {
   const t = T[lang];
   const navLinks = t.nav.map(([href, label]) => {
     const current = href === slug + ".html";
-    const isCta = href === "book-appointment.html";
+    const isCta = href === "enroll-now.html" || href === "book-appointment.html";
     const classAttr = isCta ? ' class="nav-cta"' : "";
     return `<li><a href="${href}"${classAttr}${current ? ' aria-current="page"' : ""}>${label}</a></li>`;
   }).join("\n            ");
@@ -215,6 +217,7 @@ ${body}
       <div>
         <h4>${t.footerQuick}</h4>
         <ul>
+          <li><a href="enroll-now.html">${lang === "en" ? "Enroll Now" : "S'inscrire"}</a></li>
           <li><a href="book-appointment.html">${navLabel(t, "book-appointment.html")}</a></li>
           <li><a href="walk-ins.html">${navLabel(t, "walk-ins.html")}</a></li>
           <li><a href="clinic-services.html">${navLabel(t, "clinic-services.html")}</a></li>
@@ -302,8 +305,8 @@ pagesEn.index = {
   body: `
 ${heroSection({
   h1: "Cornwall's Family Clinic",
-  primary: { href: "book-appointment.html", label: "Register or Book" },
-  secondary: { href: "team.html", label: "Meet the Team" },
+  primary: { href: "enroll-now.html", label: "Enroll Now" },
+  secondary: { href: "book-appointment.html", label: "Book an Appointment" },
   image: { src: "../assets/img/home-reception.jpg", alt: "A NorthWay staff member helping a patient at the reception desk" }
 })}
 
@@ -346,8 +349,36 @@ ${heroSection({
     <div class="callout info">
       <h2>New here?</h2>
       <p>Registering takes about a minute.</p>
-      <a class="btn btn-primary" href="book-appointment.html">Register Now</a>
+      <a class="btn btn-primary" href="enroll-now.html">Enroll Now</a>
     </div>
+  </div>
+</section>
+`
+};
+
+pagesEn["enroll-now"] = {
+  title: "Enroll Now",
+  metaDesc: "Enroll as a new patient at NorthWay Clinics in Cornwall, Ontario.",
+  body: `
+${pageHeader("Enroll Now", "New patient registration.")}
+
+<section class="reveal">
+  <div class="container">
+    <h2>New Patient Registration</h2>
+    <div class="form-note">Takes about a minute. Submit this form to begin registration.</div>
+    <form class="stack" id="register-form" novalidate>
+      <div class="field"><label for="reg-for">Who is this for?</label><select id="reg-for" name="registeringFor" required><option value="">Select one</option><option value="self">Myself</option><option value="dependent">My child or a dependent</option></select><p class="hint">A parent or guardian must register a child.</p></div>
+      <div class="field"><label for="full-name">Full name</label><input type="text" id="full-name" name="fullName" required autocomplete="name"></div>
+      <fieldset><legend>Gender</legend><div class="radio-row"><label><input type="radio" name="gender" value="female"> Female</label><label><input type="radio" name="gender" value="male"> Male</label><label><input type="radio" name="gender" value="other"> Other</label></div></fieldset>
+      <div class="field"><label for="phone">Phone number</label><input type="tel" id="phone" name="phone" required autocomplete="tel"></div>
+      <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" required autocomplete="email"></div>
+      <div class="field"><label for="address">Home address</label><input type="text" id="address" name="address" required autocomplete="street-address"></div>
+      <div class="field"><label for="pref-lang">Preferred language</label><select id="pref-lang" name="preferredLanguage"><option value="en">English</option><option value="fr">Français</option></select></div>
+      <div class="field consent"><input type="checkbox" id="consent" name="consent" required><label for="consent">You can contact me by phone, email, or text.</label></div>
+      <button type="submit" class="btn btn-primary">Submit Registration</button>
+      <p class="hint" id="form-error" hidden>Something went wrong. Please call <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
+    </form>
+    <div class="callout info" id="form-confirmation" hidden><h2>Thank you</h2><p>Your registration request has been submitted. We will contact you about the next step.</p></div>
   </div>
 </section>
 `
@@ -355,88 +386,18 @@ ${heroSection({
 
 pagesEn["book-appointment"] = {
   title: "Book an Appointment",
-  metaDesc: "Register as a new patient or book an appointment through Medeo at NorthWay Clinics.",
+  metaDesc: "Book an existing-patient appointment with NorthWay Clinics.",
   body: `
-${pageHeader("Book an Appointment", "New or returning — start here.")}
-
+${pageHeader("Book an Appointment", "For existing NorthWay patients.")}
 <section class="reveal">
   <div class="container">
-    <h2>New Patient</h2>
-    <div class="form-note">Takes about a minute. We'll take it from there.</div>
-
-    <form class="stack" id="register-form" novalidate>
-      <div class="field">
-        <label for="reg-for">Who is this for?</label>
-        <select id="reg-for" name="registeringFor" required>
-          <option value="">Select one</option>
-          <option value="self">Myself</option>
-          <option value="dependent">My child or a dependent</option>
-        </select>
-        <p class="hint">A parent or guardian must register a child.</p>
-      </div>
-
-      <div class="field">
-        <label for="full-name">Full name</label>
-        <input type="text" id="full-name" name="fullName" required autocomplete="name">
-      </div>
-
-      <fieldset>
-        <legend>Gender</legend>
-        <div class="radio-row">
-          <label><input type="radio" name="gender" value="female"> Female</label>
-          <label><input type="radio" name="gender" value="male"> Male</label>
-          <label><input type="radio" name="gender" value="other"> Other</label>
-        </div>
-      </fieldset>
-
-      <div class="field">
-        <label for="phone">Phone number</label>
-        <input type="tel" id="phone" name="phone" required autocomplete="tel">
-      </div>
-
-      <div class="field">
-        <label for="email">Email address</label>
-        <input type="email" id="email" name="email" required autocomplete="email">
-      </div>
-
-      <div class="field">
-        <label for="address">Home address</label>
-        <input type="text" id="address" name="address" required autocomplete="street-address">
-      </div>
-
-      <div class="field">
-        <label for="pref-lang">Preferred language</label>
-        <select id="pref-lang" name="preferredLanguage">
-          <option value="en">English</option>
-          <option value="fr">Français</option>
-        </select>
-      </div>
-
-      <div class="field consent">
-        <input type="checkbox" id="consent" name="consent" required>
-        <label for="consent">You can contact me by phone, email, or text.</label>
-      </div>
-
-      <button type="submit" class="btn btn-primary">Submit Registration</button>
-      <p class="hint" id="form-error" hidden>Something went wrong. Please call <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
-    </form>
-
-    <div class="callout info" id="form-confirmation" hidden>
-      <h2>Thank you</h2>
-      <p>We'll be in touch shortly to book your first visit.</p>
+    <div class="card" style="max-width:620px;">
+      <h2>Online Booking</h2>
+      <p>Appointments are provided through Medeo. The live booking link will appear here once it is connected.</p>
+      <a class="btn btn-primary" href="#" aria-disabled="true">Medeo Booking — Coming Soon</a>
+      <p class="hint" style="margin-top:20px;">Need help booking? Call <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
     </div>
-  </div>
-</section>
-
-<section class="reveal">
-  <div class="container">
-    <h2>Returning Patient</h2>
-    <div class="card" style="max-width:520px;">
-      <p>Book online through Medeo.</p>
-      <a class="btn btn-primary" href="#">Open Medeo Booking</a>
-      <!-- TODO: replace with the practice's live Medeo booking URL before launch -->
-    </div>
-    <p class="hint" style="margin-top:20px;">Something urgent? <a href="walk-ins.html#urgent-care">See what to do instead</a>.</p>
+    <p class="hint" style="margin-top:20px;">New to NorthWay? <a href="enroll-now.html">Enroll Now</a>. Something urgent? <a href="walk-ins.html#urgent-care">See what to do instead</a>.</p>
   </div>
 </section>
 `
@@ -834,8 +795,8 @@ pagesFr.index = {
   body: `
 ${heroSection({
   h1: "La clinique familiale de Cornwall",
-  primary: { href: "book-appointment.html", label: "S'inscrire ou réserver" },
-  secondary: { href: "team.html", label: "Rencontrer l'équipe" },
+  primary: { href: "enroll-now.html", label: "S'inscrire" },
+  secondary: { href: "book-appointment.html", label: "Prendre rendez-vous" },
   image: { src: "../assets/img/home-reception.jpg", alt: "Un membre du personnel de NorthWay aide une patiente à la réception" }
 })}
 
@@ -878,8 +839,35 @@ ${heroSection({
     <div class="callout info">
       <h2>Nouveau ici?</h2>
       <p>L'inscription prend environ une minute.</p>
-      <a class="btn btn-primary" href="book-appointment.html">S'inscrire</a>
+      <a class="btn btn-primary" href="enroll-now.html">S'inscrire</a>
     </div>
+  </div>
+</section>
+`
+};
+
+pagesFr["enroll-now"] = {
+  title: "S'inscrire",
+  metaDesc: "Inscrivez-vous comme nouveau patient aux Cliniques NorthWay à Cornwall, en Ontario.",
+  body: `
+${pageHeader("S'inscrire", "Inscription des nouveaux patients.")}
+<section class="reveal">
+  <div class="container">
+    <h2>Inscription des nouveaux patients</h2>
+    <div class="form-note">Environ une minute. Soumettez ce formulaire pour commencer l'inscription.</div>
+    <form class="stack" id="register-form" novalidate>
+      <div class="field"><label for="reg-for">Pour qui est-ce?</label><select id="reg-for" name="registeringFor" required><option value="">Choisir une option</option><option value="self">Moi-même</option><option value="dependent">Mon enfant ou une personne à charge</option></select><p class="hint">Un parent ou tuteur doit inscrire un enfant.</p></div>
+      <div class="field"><label for="full-name">Nom complet</label><input type="text" id="full-name" name="fullName" required autocomplete="name"></div>
+      <fieldset><legend>Genre</legend><div class="radio-row"><label><input type="radio" name="gender" value="female"> Femme</label><label><input type="radio" name="gender" value="male"> Homme</label><label><input type="radio" name="gender" value="other"> Autre</label></div></fieldset>
+      <div class="field"><label for="phone">Numéro de téléphone</label><input type="tel" id="phone" name="phone" required autocomplete="tel"></div>
+      <div class="field"><label for="email">Adresse courriel</label><input type="email" id="email" name="email" required autocomplete="email"></div>
+      <div class="field"><label for="address">Adresse résidentielle</label><input type="text" id="address" name="address" required autocomplete="street-address"></div>
+      <div class="field"><label for="pref-lang">Langue préférée</label><select id="pref-lang" name="preferredLanguage"><option value="fr">Français</option><option value="en">English</option></select></div>
+      <div class="field consent"><input type="checkbox" id="consent" name="consent" required><label for="consent">Vous pouvez me contacter par téléphone, courriel ou texto.</label></div>
+      <button type="submit" class="btn btn-primary">Soumettre l'inscription</button>
+      <p class="hint" id="form-error" hidden>Une erreur est survenue. Appelez le <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
+    </form>
+    <div class="callout info" id="form-confirmation" hidden><h2>Merci</h2><p>Votre demande d'inscription a été soumise. Nous communiquerons avec vous pour la prochaine étape.</p></div>
   </div>
 </section>
 `
@@ -887,88 +875,18 @@ ${heroSection({
 
 pagesFr["book-appointment"] = {
   title: "Prendre rendez-vous",
-  metaDesc: "Inscrivez-vous comme nouveau patient ou prenez rendez-vous en ligne grâce à Medeo.",
+  metaDesc: "Prenez rendez-vous pour les patients actuels des Cliniques NorthWay.",
   body: `
-${pageHeader("Prendre rendez-vous", "Nouveau ou déjà patient — commencez ici.")}
-
+${pageHeader("Prendre rendez-vous", "Pour les patients actuels de NorthWay.")}
 <section class="reveal">
   <div class="container">
-    <h2>Nouveau patient</h2>
-    <div class="form-note">Environ une minute. On s'occupe du reste.</div>
-
-    <form class="stack" id="register-form" novalidate>
-      <div class="field">
-        <label for="reg-for">Pour qui est-ce?</label>
-        <select id="reg-for" name="registeringFor" required>
-          <option value="">Choisir une option</option>
-          <option value="self">Moi-même</option>
-          <option value="dependent">Mon enfant ou une personne à charge</option>
-        </select>
-        <p class="hint">Un parent ou tuteur doit inscrire un enfant.</p>
-      </div>
-
-      <div class="field">
-        <label for="full-name">Nom complet</label>
-        <input type="text" id="full-name" name="fullName" required autocomplete="name">
-      </div>
-
-      <fieldset>
-        <legend>Genre</legend>
-        <div class="radio-row">
-          <label><input type="radio" name="gender" value="female"> Femme</label>
-          <label><input type="radio" name="gender" value="male"> Homme</label>
-          <label><input type="radio" name="gender" value="other"> Autre</label>
-        </div>
-      </fieldset>
-
-      <div class="field">
-        <label for="phone">Numéro de téléphone</label>
-        <input type="tel" id="phone" name="phone" required autocomplete="tel">
-      </div>
-
-      <div class="field">
-        <label for="email">Adresse courriel</label>
-        <input type="email" id="email" name="email" required autocomplete="email">
-      </div>
-
-      <div class="field">
-        <label for="address">Adresse résidentielle</label>
-        <input type="text" id="address" name="address" required autocomplete="street-address">
-      </div>
-
-      <div class="field">
-        <label for="pref-lang">Langue préférée</label>
-        <select id="pref-lang" name="preferredLanguage">
-          <option value="fr">Français</option>
-          <option value="en">English</option>
-        </select>
-      </div>
-
-      <div class="field consent">
-        <input type="checkbox" id="consent" name="consent" required>
-        <label for="consent">Vous pouvez me contacter par téléphone, courriel ou texto.</label>
-      </div>
-
-      <button type="submit" class="btn btn-primary">Soumettre l'inscription</button>
-      <p class="hint" id="form-error" hidden>Une erreur est survenue. Appelez le <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
-    </form>
-
-    <div class="callout info" id="form-confirmation" hidden>
-      <h2>Merci</h2>
-      <p>Nous communiquerons avec vous sous peu pour votre premier rendez-vous.</p>
+    <div class="card" style="max-width:620px;">
+      <h2>Réservation en ligne</h2>
+      <p>Les rendez-vous sont pris via Medeo. Le lien de réservation en direct apparaîtra ici une fois connecté.</p>
+      <a class="btn btn-primary" href="#" aria-disabled="true">Réservation Medeo — bientôt disponible</a>
+      <p class="hint" style="margin-top:20px;">Besoin d'aide pour réserver? Appelez le <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
     </div>
-  </div>
-</section>
-
-<section class="reveal">
-  <div class="container">
-    <h2>Patient existant</h2>
-    <div class="card" style="max-width:520px;">
-      <p>Réservez en ligne avec Medeo.</p>
-      <a class="btn btn-primary" href="#">Ouvrir Medeo</a>
-      <!-- TODO: replace with the practice's live Medeo booking URL before launch -->
-    </div>
-    <p class="hint" style="margin-top:20px;">Besoin de soins urgents? <a href="walk-ins.html#urgent-care">Voyez quoi faire</a>.</p>
+    <p class="hint" style="margin-top:20px;">Nouveau chez NorthWay? <a href="enroll-now.html">Inscrivez-vous</a>. Besoin de soins urgents? <a href="walk-ins.html#urgent-care">Voyez quoi faire</a>.</p>
   </div>
 </section>
 `
@@ -1363,7 +1281,7 @@ function writeSite() {
   // thin meta-refresh redirect at the old filename so any old link/bookmark
   // still lands somewhere useful, instead of a straight 404.
   const RETIRED_REDIRECTS = {
-    "register.html": "book-appointment.html",
+    "register.html": "enroll-now.html",
     "urgent-care.html": "walk-ins.html#urgent-care",
     "long-term-care.html": "clinic-services.html",
     "pharmacy-services.html": "clinic-services.html",

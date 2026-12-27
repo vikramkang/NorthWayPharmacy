@@ -519,6 +519,14 @@ A user-generated image was added for the English and French Infusions pages
 during infusion care. It should not be presented as a real photograph of
 NorthWay staff or patients.
 
+**2026-12-27 — Separate enrollment and appointment paths.** Added dedicated
+English/French pages for `enroll-now.html` / `fr/enroll-now.html`, named
+"Enroll Now" / "S'inscrire", using the new-patient registration form.
+`book-appointment.html` is now an existing-patient booking page with a Medeo
+placeholder and urgent-care guidance; the live Medeo URL can be added later
+without changing the page structure. The former `register.html` bookmark
+redirects to Enroll Now.
+
 ## Next things likely to happen
 
 - Finish the backend registration endpoint + wire the frontend form to it.
