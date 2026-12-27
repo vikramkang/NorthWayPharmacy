@@ -641,6 +641,7 @@ pagesEn.infusions = {
      email. A referral carries health information (Rules.md §1), so it never
      goes through this website. -->
 ${pageHeader("Iron Infusions", "By prescription, here in Cornwall.")}
+${photoBand("../assets/img/infusion-consultation.jpg", "A clinician speaking with a patient during a consultation")}
 <section class="reveal">
   <div class="container">
     <h2>How it works</h2>
@@ -649,6 +650,10 @@ ${pageHeader("Iron Infusions", "By prescription, here in Cornwall.")}
       ${card(ICONS.phone,"b-accent2", "2. We call you", "We confirm your prescription, insurance, and fee.")}
       ${card(ICONS.clock,"b-accent", "3. You book", "We book your infusion at a time that suits you.")}
       ${card(ICONS.droplet,"b-accent2", "4. Your infusion", "Bring your health card to your visit.")}
+    </div>
+    <div class="callout info" style="margin-top:28px;">
+      <h3>Language and accessibility</h3>
+      <p>English and French service is available. Tell us what support or accommodation you need so we can help you prepare for your visit.</p>
     </div>
   </div>
 </section>
@@ -1162,6 +1167,7 @@ pagesFr.infusions = {
 <!-- INTERNAL NOTE: working French translation, not certified — needs a
      review pass (Rules.md §2). Same open items as the English page. -->
 ${pageHeader("Perfusions de fer", "Sur ordonnance, ici à Cornwall.")}
+${photoBand("../assets/img/infusion-consultation.jpg", "Une clinicienne parle avec une patiente pendant une consultation")}
 <section class="reveal">
   <div class="container">
     <h2>Comment ça fonctionne</h2>
@@ -1170,6 +1176,10 @@ ${pageHeader("Perfusions de fer", "Sur ordonnance, ici à Cornwall.")}
       ${card(ICONS.phone,"b-accent2", "2. Nous vous appelons", "Nous confirmons l'ordonnance, l'assurance et les frais.")}
       ${card(ICONS.clock,"b-accent", "3. Vous réservez", "Nous fixons votre perfusion au moment qui vous convient.")}
       ${card(ICONS.droplet,"b-accent2", "4. Votre perfusion", "Apportez votre carte santé à votre visite.")}
+    </div>
+    <div class="callout info" style="margin-top:28px;">
+      <h3>Langue et accessibilité</h3>
+      <p>Le service est offert en anglais et en français. Indiquez-nous le soutien ou l'adaptation dont vous avez besoin afin que nous puissions vous aider à préparer votre visite.</p>
     </div>
   </div>
 </section>
