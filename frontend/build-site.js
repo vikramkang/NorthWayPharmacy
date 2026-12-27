@@ -29,6 +29,8 @@ const SHOW_PHARMACY = false;
 // Fee confirmed by the client 2026-12-27. The 24h notice period came from maplecures.ca.
 const NO_SHOW_FEE = { en: "$50", fr: "50 $" };
 const SITE_ORIGIN = "https://vikramkang.github.io/NorthWayPharmacy";
+// Set this to the clinic's live Medeo booking URL before public launch.
+const MEDEO_URL = "";
 
 // ---------------------------------------------------------------------
 // Chrome strings (nav, footer, buttons) per language
@@ -364,6 +366,10 @@ ${pageHeader("Enroll Now", "New patient registration.")}
 
 <section class="reveal">
   <div class="container">
+    <div class="callout info">
+      <h2>Before you submit</h2>
+      <p>This form is for new-patient registration. It is a request, not a confirmed registration or appointment. NorthWay may contact you to confirm eligibility and availability.</p>
+    </div>
     <h2>New Patient Registration</h2>
     <div class="form-note">Takes about a minute. Submit this form to begin registration.</div>
     <form class="stack" id="register-form" novalidate>
@@ -391,13 +397,36 @@ pagesEn["book-appointment"] = {
 ${pageHeader("Book an Appointment", "For existing NorthWay patients.")}
 <section class="reveal">
   <div class="container">
-    <div class="card" style="max-width:620px;">
-      <h2>Online Booking</h2>
-      <p>Appointments are provided through Medeo. The live booking link will appear here once it is connected.</p>
-      <a class="btn btn-primary" href="#" aria-disabled="true">Medeo Booking — Coming Soon</a>
-      <p class="hint" style="margin-top:20px;">Need help booking? Call <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
+    <div class="card" style="max-width:620px;" id="medeo-booking">
+      <h2>Choose a time with Medeo</h2>
+      <p>Before booking, confirm that you are an existing NorthWay patient and have the details needed for your visit.</p>
+      ${MEDEO_URL
+        ? `<a class="btn btn-primary" href="${MEDEO_URL}" target="_blank" rel="noopener noreferrer">Continue to Medeo Booking</a>`
+        : `<a class="btn btn-primary" href="#" aria-disabled="true" onclick="return false;">Medeo Booking — Coming Soon</a>`}
+      <p class="hint" style="margin-top:20px;">Medeo availability is not a guarantee of confirmation. NorthWay may contact you if changes are needed.</p>
     </div>
-    <p class="hint" style="margin-top:20px;">New to NorthWay? <a href="enroll-now.html">Enroll Now</a>. Something urgent? <a href="walk-ins.html#urgent-care">See what to do instead</a>.</p>
+  </div>
+</section>
+<section class="reveal">
+  <div class="container">
+    <h2>What to expect</h2>
+    <div class="card-grid">
+      ${card(ICONS.clock,"b-accent", "1. Choose a suitable time", "Select an available date and time for an existing-patient visit.")}
+      ${card(ICONS.person,"b-accent2", "2. Enter your details", "Use accurate contact and identification details in Medeo.")}
+      ${card(ICONS.phone,"b-accent", "3. Receive confirmation", "Follow Medeo's confirmation steps. Save the appointment details and arrive at the scheduled time.")}
+    </div>
+  </div>
+</section>
+<section class="reveal">
+  <div class="container">
+    <div class="card-grid">
+      <div class="card"><h3>New to NorthWay?</h3><p>Use Enroll Now to submit a new-patient registration request.</p><a class="btn btn-secondary" href="enroll-now.html">Enroll Now</a></div>
+      <div class="card"><h3>Need help booking?</h3><p>Call <a href="tel:+16476731718">+1 647 673 1718</a>. For urgent concerns during clinic hours, call or use the walk-in guidance.</p><a class="btn btn-secondary" href="walk-ins.html#urgent-care">Urgent Care Guidance</a></div>
+    </div>
+    <div class="callout warn" style="margin-top:28px;">
+      <h3>Is this an emergency?</h3>
+      <p>Do not use this page for urgent or emergency care. Call 911 or go to Cornwall Community Hospital's Emergency Department.</p>
+    </div>
   </div>
 </section>
 `
@@ -433,7 +462,8 @@ ${photoBand("../assets/img/family-physician.jpg", "A family physician checking o
     </div>
 
     <div class="btn-row">
-      <a class="btn btn-primary" href="book-appointment.html">Register or Book</a>
+      <a class="btn btn-primary" href="enroll-now.html">Enroll Now</a>
+      <a class="btn btn-secondary" href="book-appointment.html">Book an Appointment</a>
     </div>
   </div>
 </section>
@@ -853,6 +883,10 @@ pagesFr["enroll-now"] = {
 ${pageHeader("S'inscrire", "Inscription des nouveaux patients.")}
 <section class="reveal">
   <div class="container">
+    <div class="callout info">
+      <h2>Avant de soumettre</h2>
+      <p>Ce formulaire est destiné à l'inscription des nouveaux patients. Il constitue une demande, pas une inscription ou un rendez-vous confirmé. NorthWay pourrait communiquer avec vous pour confirmer l'admissibilité et les disponibilités.</p>
+    </div>
     <h2>Inscription des nouveaux patients</h2>
     <div class="form-note">Environ une minute. Soumettez ce formulaire pour commencer l'inscription.</div>
     <form class="stack" id="register-form" novalidate>
@@ -880,13 +914,36 @@ pagesFr["book-appointment"] = {
 ${pageHeader("Prendre rendez-vous", "Pour les patients actuels de NorthWay.")}
 <section class="reveal">
   <div class="container">
-    <div class="card" style="max-width:620px;">
-      <h2>Réservation en ligne</h2>
-      <p>Les rendez-vous sont pris via Medeo. Le lien de réservation en direct apparaîtra ici une fois connecté.</p>
-      <a class="btn btn-primary" href="#" aria-disabled="true">Réservation Medeo — bientôt disponible</a>
-      <p class="hint" style="margin-top:20px;">Besoin d'aide pour réserver? Appelez le <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
+    <div class="card" style="max-width:620px;" id="medeo-booking">
+      <h2>Choisir une heure avec Medeo</h2>
+      <p>Avant de réserver, confirmez que vous êtes déjà patient de NorthWay et que vous avez les renseignements nécessaires pour votre visite.</p>
+      ${MEDEO_URL
+        ? `<a class="btn btn-primary" href="${MEDEO_URL}" target="_blank" rel="noopener noreferrer">Continuer vers Medeo</a>`
+        : `<a class="btn btn-primary" href="#" aria-disabled="true" onclick="return false;">Réservation Medeo — bientôt disponible</a>`}
+      <p class="hint" style="margin-top:20px;">La disponibilité dans Medeo ne garantit pas une confirmation. NorthWay pourrait communiquer avec vous si des changements sont nécessaires.</p>
     </div>
-    <p class="hint" style="margin-top:20px;">Nouveau chez NorthWay? <a href="enroll-now.html">Inscrivez-vous</a>. Besoin de soins urgents? <a href="walk-ins.html#urgent-care">Voyez quoi faire</a>.</p>
+  </div>
+</section>
+<section class="reveal">
+  <div class="container">
+    <h2>À quoi s'attendre</h2>
+    <div class="card-grid">
+      ${card(ICONS.clock,"b-accent", "1. Choisir une heure", "Sélectionnez une date et une heure disponibles pour une visite de patient existant.")}
+      ${card(ICONS.person,"b-accent2", "2. Saisir vos renseignements", "Utilisez des coordonnées et renseignements d'identité exacts dans Medeo.")}
+      ${card(ICONS.phone,"b-accent", "3. Recevoir une confirmation", "Suivez les étapes de confirmation de Medeo. Conservez les détails et arrivez à l'heure prévue.")}
+    </div>
+  </div>
+</section>
+<section class="reveal">
+  <div class="container">
+    <div class="card-grid">
+      <div class="card"><h3>Nouveau chez NorthWay?</h3><p>Utilisez S'inscrire pour soumettre une demande d'inscription comme nouveau patient.</p><a class="btn btn-secondary" href="enroll-now.html">S'inscrire</a></div>
+      <div class="card"><h3>Besoin d'aide pour réserver?</h3><p>Appelez le <a href="tel:+16476731718">+1 647 673 1718</a>. Pour une inquiétude urgente pendant les heures d'ouverture, appelez ou consultez les conseils de visite le jour même.</p><a class="btn btn-secondary" href="walk-ins.html#urgent-care">Conseils pour les soins urgents</a></div>
+    </div>
+    <div class="callout warn" style="margin-top:28px;">
+      <h3>Est-ce une urgence?</h3>
+      <p>N'utilisez pas cette page pour des soins urgents ou d'urgence. Appelez le 911 ou rendez-vous au département d'urgence de l'Hôpital communautaire de Cornwall.</p>
+    </div>
   </div>
 </section>
 `
@@ -921,7 +978,8 @@ ${photoBand("../assets/img/family-physician.jpg", "Un médecin de famille examin
     </div>
 
     <div class="btn-row">
-      <a class="btn btn-primary" href="book-appointment.html">S'inscrire ou réserver</a>
+      <a class="btn btn-primary" href="enroll-now.html">S'inscrire</a>
+      <a class="btn btn-secondary" href="book-appointment.html">Prendre rendez-vous</a>
     </div>
   </div>
 </section>

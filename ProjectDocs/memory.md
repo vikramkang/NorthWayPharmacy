@@ -527,6 +527,13 @@ placeholder and urgent-care guidance; the live Medeo URL can be added later
 without changing the page structure. The former `register.html` bookmark
 redirects to Enroll Now.
 
+**2026-12-27 — Booking clarity pass.** Added explicit English/French guidance
+that enrollment is a request rather than confirmation, that Medeo availability
+is not confirmation, and what happens after a patient chooses a time.
+The booking page now distinguishes new and existing patients, includes urgent
+care/emergency guidance, and uses a single `MEDEO_URL` constant in
+`build-site.js` for the future live link.
+
 ## Next things likely to happen
 
 - Finish the backend registration endpoint + wire the frontend form to it.
