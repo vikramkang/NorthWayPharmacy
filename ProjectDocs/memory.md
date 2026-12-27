@@ -484,6 +484,11 @@ postal code not provided so omitted. About Us has a "How to find us" map block
 earlier unverified "Parking on-site" line. Couldn't confirm the pin location
 in this sandbox — check the embed after deploy. Phone/email still placeholders.
 
+**2026-12-27 — Phone + email.** Real phone +1 647 673 1718 (`tel:+16476731718`)
+and email info@northwayclinics.ca replace the `[PHONE NUMBER]` / `[EMAIL ADDRESS]`
+placeholders everywhere (header, footer, contact blocks, forms, policies, EN+FR).
+Same value in both languages.
+
 ## Next things likely to happen
 
 - Finish the backend registration endpoint + wire the frontend form to it.

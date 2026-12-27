@@ -106,9 +106,9 @@ these rules win over convenience or speed.
   It's rendered via `LOGO_IMG()` in `build-site.js` (header + 404). Swap in the
   official vector file if the client has one. The favicon is a simple
   navy/purple "N" derived from the brand colors, not an official mark.
-- Real phone/address/email are still unknown — bracketed placeholders
-  (`[PHONE NUMBER]`, etc.) stay until the client provides them. Don't
-  invent plausible-looking values.
+- Real address, phone and email are set: 113 Montreal Rd, Cornwall, ON;
+  +1 647 673 1718 (`tel:+16476731718`); info@northwayclinics.ca. The postal
+  code is still unknown. Don't invent plausible-looking values for it.
 
 ## 2a-ii. Icon set
 

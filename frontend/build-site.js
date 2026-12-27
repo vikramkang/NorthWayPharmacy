@@ -36,7 +36,7 @@ const SITE_ORIGIN = "https://vikramkang.github.io/NorthWayPharmacy";
 const T = {
   en: {
     dir: "en", htmlLang: "en",
-    phone: "[PHONE NUMBER]",
+    phone: "+1 647 673 1718",
     badge: "Accepting new patients",
     nav: [
       ["walk-ins.html", "Walk-Ins"],
@@ -61,7 +61,7 @@ const T = {
   },
   fr: {
     dir: "fr", htmlLang: "fr",
-    phone: "[NUMÉRO DE TÉLÉPHONE]",
+    phone: "+1 647 673 1718",
     badge: "Nous acceptons de nouveaux patients",
     nav: [
       ["walk-ins.html", "Visites le jour même"],
@@ -226,7 +226,7 @@ ${body}
         <ul>
           <li>${t.footerAddress}</li>
           <li><a href="tel:${t.phone.replace(/[^0-9+]/g, "") || "#"}">${t.phone}</a></li>
-          <li><a href="mailto:[EMAIL ADDRESS]">[EMAIL ADDRESS]</a></li>
+          <li><a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a></li>
         </ul>
       </div>
     </div>
@@ -331,7 +331,7 @@ ${heroSection({
     <div class="strip">
       <div class="block"><h3>Hours</h3><p>Mon–Sat: 12 pm – 8 pm<br>Sunday: Closed</p></div>
       <div class="block"><h3>Location</h3><p>113 Montreal Rd, Cornwall, ON</p></div>
-      <div class="block"><h3>Phone</h3><p><a href="tel:[PHONE NUMBER]">[PHONE NUMBER]</a></p></div>
+      <div class="block"><h3>Phone</h3><p><a href="tel:+16476731718">+1 647 673 1718</a></p></div>
       <div class="block"><a class="btn btn-secondary" href="about.html#visit-us">Hours &amp; Location</a></div>
     </div>
   </div>
@@ -414,7 +414,7 @@ ${pageHeader("Book an Appointment", "New or returning — start here.")}
       </div>
 
       <button type="submit" class="btn btn-primary">Submit Registration</button>
-      <p class="hint" id="form-error" hidden>Something went wrong. Please call <a href="tel:[PHONE NUMBER]">[PHONE NUMBER]</a>.</p>
+      <p class="hint" id="form-error" hidden>Something went wrong. Please call <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
     </form>
 
     <div class="callout info" id="form-confirmation" hidden>
@@ -490,7 +490,7 @@ ${photoBand("../assets/img/pharmacy-prescription.jpg", "A pharmacist preparing a
       ${card(ICONS.house,"b-accent2", "Long-Term Care &amp; Retirement Home Services", null, "#long-term-care")}
     </div>
 
-    <p class="hint" style="margin-top:28px;">Need a refill or transfer? Call <a href="tel:[PHONE NUMBER]">[PHONE NUMBER]</a>.</p>
+    <p class="hint" style="margin-top:28px;">Need a refill or transfer? Call <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
   </div>
 </section>
 
@@ -505,7 +505,7 @@ ${photoBand("../assets/img/pharmacy-prescription.jpg", "A pharmacist preparing a
     </div>
     <div class="callout info" style="margin-top:28px;">
       <h3>Interested in partnering?</h3>
-      <p>Contact us at <a href="tel:[PHONE NUMBER]">[PHONE NUMBER]</a> or <a href="mailto:[EMAIL ADDRESS]">[EMAIL ADDRESS]</a>.</p>
+      <p>Contact us at <a href="tel:+16476731718">+1 647 673 1718</a> or <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>.</p>
     </div>
   </div>
 </section>
@@ -521,9 +521,9 @@ ${pageHeader("Walk-Ins", "Appointment required for walk-in visits.")}
   <div class="container">
     <div class="info-card">
       <p class="info-intro">Please call first to check same-day availability. Booking ahead is recommended to guarantee your time.</p>
-      ${infoRow(ICONS.phone, "Phone", `<a href="tel:[PHONE NUMBER]">[PHONE NUMBER]</a>`)}
+      ${infoRow(ICONS.phone, "Phone", `<a href="tel:+16476731718">+1 647 673 1718</a>`)}
       ${infoRow(ICONS.clock, "Hours", "Monday – Saturday, 12:00 pm – 8:00 pm<br>Closed Sunday")}
-      ${infoRow(ICONS.mail, "Email", `<a href="mailto:[EMAIL ADDRESS]">[EMAIL ADDRESS]</a>`)}
+      ${infoRow(ICONS.mail, "Email", `<a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>`)}
       ${infoRow(ICONS.pin, "Location", "113 Montreal Rd, Cornwall, ON")}
       ${infoRow(ICONS.person, "What to bring", "Your health card and current medications")}
       <div class="info-actions"><a class="btn btn-primary" href="book-appointment.html">Book an Appointment</a></div>
@@ -543,7 +543,7 @@ ${pageHeader("Walk-Ins", "Appointment required for walk-in visits.")}
       <div class="card">
         <div class="icon-badge b-accent">${ICONS.alarm}</div>
         <h3>Urgent, during our hours</h3>
-        <p>Call <a href="tel:[PHONE NUMBER]">[PHONE NUMBER]</a> — often same-day.</p>
+        <p>Call <a href="tel:+16476731718">+1 647 673 1718</a> — often same-day.</p>
       </div>
       <div class="card">
         <div class="icon-badge b-accent2">${ICONS.moon}</div>
@@ -587,7 +587,7 @@ ${pageHeader("Join the NorthWay Team", "We'd love to connect.")}
 <section class="reveal" id="apply">
   <div class="container">
     <h2>Application Form</h2>
-    <p class="form-note">Or email your resume to <a href="mailto:[EMAIL ADDRESS]">[EMAIL ADDRESS]</a>.</p>
+    <p class="form-note">Or email your resume to <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>.</p>
     <form class="stack" id="careers-form" novalidate>
       <div class="field"><label for="c-name">Full name</label><input type="text" id="c-name" name="fullName" required autocomplete="name"></div>
       <div class="field"><label for="c-email">Email</label><input type="email" id="c-email" name="email" required autocomplete="email"></div>
@@ -639,7 +639,7 @@ ${pageHeader("Policies", "Please review before your visit.")}
     <div class="callout warn">
       <p>Cancellations with less than <strong>24 hours’ notice</strong>, or missed appointments without prior notice, may be subject to a <strong>${NO_SHOW_FEE.en} no-show fee</strong>.</p>
     </div>
-    <p>We ask for at least 24 hours’ notice to cancel or reschedule, so we can offer your time to another patient. To cancel, call <a href="tel:[PHONE NUMBER]">[PHONE NUMBER]</a> or email <a href="mailto:[EMAIL ADDRESS]">[EMAIL ADDRESS]</a>.</p>
+    <p>We ask for at least 24 hours’ notice to cancel or reschedule, so we can offer your time to another patient. To cancel, call <a href="tel:+16476731718">+1 647 673 1718</a> or email <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>.</p>
   </div>
 </section>
 
@@ -707,8 +707,8 @@ ${pageHeader("About Us", "The people behind NorthWay — and how to find us.")}
       <div class="card">
         <div class="icon-badge b-accent">${ICONS.phone}</div>
         <h3>Contact</h3>
-        <p>Phone: <a href="tel:[PHONE NUMBER]">[PHONE NUMBER]</a></p>
-        <p>Email: <a href="mailto:[EMAIL ADDRESS]">[EMAIL ADDRESS]</a></p>
+        <p>Phone: <a href="tel:+16476731718">+1 647 673 1718</a></p>
+        <p>Email: <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a></p>
       </div>
     </div>
 
@@ -752,7 +752,7 @@ ${pageHeader("Privacy Policy", "How we use your information.")}
     <p>Appointments are booked through Medeo, our scheduling partner.</p>
 
     <h3>Questions</h3>
-    <p>Contact us at <a href="mailto:[EMAIL ADDRESS]">[EMAIL ADDRESS]</a>.</p>
+    <p>Contact us at <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>.</p>
   </div>
 </section>
 `
@@ -801,7 +801,7 @@ ${heroSection({
     <div class="strip">
       <div class="block"><h3>Heures</h3><p>Lun–Sam : 12 h – 20 h<br>Dimanche : fermé</p></div>
       <div class="block"><h3>Emplacement</h3><p>113 Montreal Rd, Cornwall, ON</p></div>
-      <div class="block"><h3>Téléphone</h3><p><a href="tel:[NUMÉRO DE TÉLÉPHONE]">[NUMÉRO DE TÉLÉPHONE]</a></p></div>
+      <div class="block"><h3>Téléphone</h3><p><a href="tel:+16476731718">+1 647 673 1718</a></p></div>
       <div class="block"><a class="btn btn-secondary" href="about.html#visit-us">Heures et emplacement</a></div>
     </div>
   </div>
@@ -884,7 +884,7 @@ ${pageHeader("Prendre rendez-vous", "Nouveau ou déjà patient — commencez ici
       </div>
 
       <button type="submit" class="btn btn-primary">Soumettre l'inscription</button>
-      <p class="hint" id="form-error" hidden>Une erreur est survenue. Appelez le <a href="tel:[NUMÉRO DE TÉLÉPHONE]">[NUMÉRO DE TÉLÉPHONE]</a>.</p>
+      <p class="hint" id="form-error" hidden>Une erreur est survenue. Appelez le <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
     </form>
 
     <div class="callout info" id="form-confirmation" hidden>
@@ -959,7 +959,7 @@ ${photoBand("../assets/img/pharmacy-prescription.jpg", "Un pharmacien préparant
       ${card(ICONS.house,"b-accent2", "Services de soins de longue durée et résidences pour retraités", null, "#long-term-care")}
     </div>
 
-    <p class="hint" style="margin-top:28px;">Besoin d'un renouvellement ou transfert? Appelez le <a href="tel:[NUMÉRO DE TÉLÉPHONE]">[NUMÉRO DE TÉLÉPHONE]</a>.</p>
+    <p class="hint" style="margin-top:28px;">Besoin d'un renouvellement ou transfert? Appelez le <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
   </div>
 </section>
 
@@ -974,7 +974,7 @@ ${photoBand("../assets/img/pharmacy-prescription.jpg", "Un pharmacien préparant
     </div>
     <div class="callout info" style="margin-top:28px;">
       <h3>Intéressé par un partenariat?</h3>
-      <p>Contactez-nous au <a href="tel:[NUMÉRO DE TÉLÉPHONE]">[NUMÉRO DE TÉLÉPHONE]</a> ou à <a href="mailto:[ADRESSE COURRIEL]">[ADRESSE COURRIEL]</a>.</p>
+      <p>Contactez-nous au <a href="tel:+16476731718">+1 647 673 1718</a> ou à <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>.</p>
     </div>
   </div>
 </section>
@@ -990,9 +990,9 @@ ${pageHeader("Visites le jour même", "Rendez-vous requis pour les visites le jo
   <div class="container">
     <div class="info-card">
       <p class="info-intro">Veuillez appeler d'abord pour connaître les disponibilités du jour. Réserver à l'avance est recommandé pour garantir votre place.</p>
-      ${infoRow(ICONS.phone, "Téléphone", `<a href="tel:[NUMÉRO DE TÉLÉPHONE]">[NUMÉRO DE TÉLÉPHONE]</a>`)}
+      ${infoRow(ICONS.phone, "Téléphone", `<a href="tel:+16476731718">+1 647 673 1718</a>`)}
       ${infoRow(ICONS.clock, "Heures", "Lundi – Samedi, 12 h – 20 h<br>Fermé le dimanche")}
-      ${infoRow(ICONS.mail, "Courriel", `<a href="mailto:[ADRESSE COURRIEL]">[ADRESSE COURRIEL]</a>`)}
+      ${infoRow(ICONS.mail, "Courriel", `<a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>`)}
       ${infoRow(ICONS.pin, "Emplacement", "113 Montreal Rd, Cornwall, ON")}
       ${infoRow(ICONS.person, "Quoi apporter", "Votre carte santé et vos médicaments actuels")}
       <div class="info-actions"><a class="btn btn-primary" href="book-appointment.html">Prendre rendez-vous</a></div>
@@ -1012,7 +1012,7 @@ ${pageHeader("Visites le jour même", "Rendez-vous requis pour les visites le jo
       <div class="card">
         <div class="icon-badge b-accent">${ICONS.alarm}</div>
         <h3>Urgent, pendant nos heures</h3>
-        <p>Appelez le <a href="tel:[NUMÉRO DE TÉLÉPHONE]">[NUMÉRO DE TÉLÉPHONE]</a> — souvent le jour même.</p>
+        <p>Appelez le <a href="tel:+16476731718">+1 647 673 1718</a> — souvent le jour même.</p>
       </div>
       <div class="card">
         <div class="icon-badge b-accent2">${ICONS.moon}</div>
@@ -1056,7 +1056,7 @@ ${pageHeader("Joignez-vous à l'équipe NorthWay", "Nous aimerions faire votre c
 <section class="reveal" id="apply">
   <div class="container">
     <h2>Formulaire de candidature</h2>
-    <p class="form-note">Ou envoyez votre CV par courriel à <a href="mailto:[ADRESSE COURRIEL]">[ADRESSE COURRIEL]</a>.</p>
+    <p class="form-note">Ou envoyez votre CV par courriel à <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>.</p>
     <form class="stack" id="careers-form" novalidate>
       <div class="field"><label for="c-name">Nom complet</label><input type="text" id="c-name" name="fullName" required autocomplete="name"></div>
       <div class="field"><label for="c-email">Courriel</label><input type="email" id="c-email" name="email" required autocomplete="email"></div>
@@ -1108,7 +1108,7 @@ ${pageHeader("Politiques", "À lire avant votre visite.")}
     <div class="callout warn">
       <p>Toute annulation faite moins de <strong>24 heures à l’avance</strong>, ou tout rendez-vous manqué sans préavis, peut entraîner des <strong>frais de ${NO_SHOW_FEE.fr} pour absence</strong>.</p>
     </div>
-    <p>Nous demandons un préavis d’au moins 24 heures pour annuler ou reporter un rendez-vous, afin de pouvoir offrir votre place à un autre patient. Pour annuler, appelez le <a href="tel:[NUMÉRO DE TÉLÉPHONE]">[NUMÉRO DE TÉLÉPHONE]</a> ou écrivez à <a href="mailto:[ADRESSE COURRIEL]">[ADRESSE COURRIEL]</a>.</p>
+    <p>Nous demandons un préavis d’au moins 24 heures pour annuler ou reporter un rendez-vous, afin de pouvoir offrir votre place à un autre patient. Pour annuler, appelez le <a href="tel:+16476731718">+1 647 673 1718</a> ou écrivez à <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>.</p>
   </div>
 </section>
 
@@ -1176,8 +1176,8 @@ ${pageHeader("À propos de nous", "Les gens derrière NorthWay — et comment no
       <div class="card">
         <div class="icon-badge b-accent">${ICONS.phone}</div>
         <h3>Coordonnées</h3>
-        <p>Téléphone : <a href="tel:[NUMÉRO DE TÉLÉPHONE]">[NUMÉRO DE TÉLÉPHONE]</a></p>
-        <p>Courriel : <a href="mailto:[ADRESSE COURRIEL]">[ADRESSE COURRIEL]</a></p>
+        <p>Téléphone : <a href="tel:+16476731718">+1 647 673 1718</a></p>
+        <p>Courriel : <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a></p>
       </div>
     </div>
 
@@ -1221,7 +1221,7 @@ ${pageHeader("Politique de confidentialité", "Comment nous utilisons vos rensei
     <p>Les rendez-vous sont réservés via Medeo, notre partenaire de planification.</p>
 
     <h3>Questions</h3>
-    <p>Contactez-nous à <a href="mailto:[ADRESSE COURRIEL]">[ADRESSE COURRIEL]</a>.</p>
+    <p>Contactez-nous à <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>.</p>
   </div>
 </section>
 `

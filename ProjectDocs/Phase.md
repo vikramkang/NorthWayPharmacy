@@ -21,7 +21,7 @@ is the single source of truth for "what's done vs. not."
 | Admin-controlled "Accepting new patients" banner | Done | `GET/PUT /api/settings`, banner section added to `frontend/admin/team.html` — staff can change it live, no rebuild needed. See Architecture.md §7 |
 | Professionalism pass (icons, placeholder logo/favicon, trust strip, SEO/OG tags, noindex, 404 page, unified photo treatment) | Done | Custom `ICONS` SVG set replaces emoji sitewide; `LOGO_MARK` placeholder in header + favicon; homepage trust-signal strip; OG/Twitter meta + `robots.txt`/noindex (temp demo only); bilingual `404.html`; `.photo-frame` treatment unifies all client photos. See Rules.md §2a-i/2a-ii/2b and memory.md |
 | Temporary GitHub Pages demo | Done | Deployed via GitHub Actions workflow (`.github/workflows/deploy-pages.yml`) to `vikramkang.github.io/NorthWayPharmacy` for client review — not the real launch host. See Architecture.md §7 |
-| Real address/phone/email | Not started | Currently bracketed placeholders |
+| Real address/phone/email | Done | 113 Montreal Rd, Cornwall, ON; +1 647 673 1718; info@northwayclinics.ca. Postal code not provided yet |
 | Medeo booking link | Not started | Placeholder `#` link on Book an Appointment page |
 | Provider bios/photos | Not started | Placeholder cards on About + Clinic Services |
 | Logo / final brand colours | Done (raster) | Official NorthWay Clinics logo in header; site palette switched to navy/purple. Want an SVG/hi-res logo for crisper rendering |
