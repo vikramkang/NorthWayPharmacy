@@ -534,6 +534,14 @@ The booking page now distinguishes new and existing patients, includes urgent
 care/emergency guidance, and uses a single `MEDEO_URL` constant in
 `build-site.js` for the future live link.
 
+**2026-12-27 — Cornwall location and transit trust signals.** Updated the
+address to `111 Montreal Rd, Cornwall, ON K6H 1B2` across the homepage,
+footers, service pages and Visit Us sections. The English and French maps now
+use the full address. Added a Get Directions button and a public-transit
+guide: The nearest mapped stop is `Montreal Rd. & Lawrence (Port Theatre)`,
+served through Cornwall Transit Route 7 — Montreal. Transit links point to
+the official WayToGo trip planner and Route 7 schedules.
+
 ## Next things likely to happen
 
 - Finish the backend registration endpoint + wire the frontend form to it.
