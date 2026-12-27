@@ -506,16 +506,13 @@ fees, fax, who infuses (nurse?), OHIP wording.
 The 8th nav item wrapped the CTA, so desktop nav is now gap 12px / 15px font
 and the hamburger starts below 1100px (was 1040px). French nav has ~15px spare.
 
-**2026-12-27 — Infusions inclusivity image and messaging.** Added a Pexels
-consultation photo (`assets/img/infusion-consultation.jpg`, Pexels photo
-7089401) under the English and French Iron Infusions headers. Pexels permits
-free use under its license, no attribution is required, and the image is not
-presented as a real NorthWay clinician or patient. Added bilingual language
+**2026-12-27 — Infusions inclusivity messaging.** Added bilingual language
 and accessibility notes asking patients to identify the support or
-accommodation they need. Existing imagery should still be reviewed for
-representation: it includes a Black mother and baby, older adult, and
-Asian or East Asian clinicians, but no real team or patient photos should be
-added without explicit consent.
+accommodation they need. No third-party image is used on the Infusions pages;
+custom NorthWay artwork or photography can be added later. Existing imagery
+should still be reviewed for representation: it includes a Black mother and
+baby, an older adult, and Asian or East Asian clinicians. Real team or
+patient photos should only be used with explicit consent.
 
 ## Next things likely to happen
 
