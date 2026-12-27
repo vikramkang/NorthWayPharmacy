@@ -295,7 +295,7 @@ pagesEn.index = {
     </div>
     <figure class="hero-feature-media">
       <div class="photo-frame"><img src="../assets/img/home-reception.jpg" alt="A receptionist greeting a patient at a clinic front desk" width="1400" height="513"></div>
-      <figcaption>Stock photo</figcaption>
+      <figcaption class="photo-tag">Stock photo</figcaption>
     </figure>
   </div>
 </section>
@@ -312,7 +312,8 @@ pagesEn.index = {
 <section class="home-band reveal">
   <figure>
     <img src="../assets/img/clinic-consultation.jpg" alt="A physician shaking hands with a patient in a consultation room" loading="lazy" width="1400" height="809">
-    <figcaption><strong>Montreal Road, Cornwall.</strong> The clinic is beside the Montreal Rd. &amp; Lawrence bus stop. Stock photo.</figcaption>
+    <span class="photo-tag">Stock photo</span>
+    <figcaption><strong>Montreal Road, Cornwall.</strong> The clinic is beside the Montreal Rd. &amp; Lawrence bus stop.</figcaption>
   </figure>
 </section>
 
@@ -323,7 +324,7 @@ pagesEn.index = {
       <p>Check-ups, chronic care, and referrals with a family physician.</p>
       <p><a href="clinic-services.html">Clinic Services</a></p>
     </div>
-    <div class="photo-frame home-split-media"><img src="../assets/img/family-physician.jpg" alt="A family physician checking on a baby held by a smiling parent" loading="lazy" width="1400" height="912"></div>
+    <div class="photo-frame home-split-media"><img src="../assets/img/family-physician.jpg" alt="A family physician checking on a baby held by a smiling parent" loading="lazy" width="1400" height="912"><span class="photo-tag">Stock photo</span></div>
   </div>
 </section>
 
@@ -798,7 +799,7 @@ pagesFr.index = {
     </div>
     <figure class="hero-feature-media">
       <div class="photo-frame"><img src="../assets/img/home-reception.jpg" alt="Une réceptionniste accueille une patiente au comptoir d'une clinique" width="1400" height="513"></div>
-      <figcaption>Photo de banque d'images</figcaption>
+      <figcaption class="photo-tag">Photo de banque d'images</figcaption>
     </figure>
   </div>
 </section>
@@ -815,7 +816,8 @@ pagesFr.index = {
 <section class="home-band reveal">
   <figure>
     <img src="../assets/img/clinic-consultation.jpg" alt="Un médecin serre la main d'un patient dans une salle de consultation" loading="lazy" width="1400" height="809">
-    <figcaption><strong>Montreal Road, Cornwall.</strong> La clinique est à côté de l'arrêt d'autobus Montreal Rd. &amp; Lawrence. Photo de banque d'images.</figcaption>
+    <span class="photo-tag">Photo de banque d'images</span>
+    <figcaption><strong>Montreal Road, Cornwall.</strong> La clinique est à côté de l'arrêt d'autobus Montreal Rd. &amp; Lawrence.</figcaption>
   </figure>
 </section>
 
@@ -826,7 +828,7 @@ pagesFr.index = {
       <p>Examens, suivi des maladies chroniques et orientations avec un médecin de famille.</p>
       <p><a href="clinic-services.html">Nos services</a></p>
     </div>
-    <div class="photo-frame home-split-media"><img src="../assets/img/family-physician.jpg" alt="Une médecin de famille examine un bébé tenu par un parent souriant" loading="lazy" width="1400" height="912"></div>
+    <div class="photo-frame home-split-media"><img src="../assets/img/family-physician.jpg" alt="Une médecin de famille examine un bébé tenu par un parent souriant" loading="lazy" width="1400" height="912"><span class="photo-tag">Photo de banque d'images</span></div>
   </div>
 </section>
 
