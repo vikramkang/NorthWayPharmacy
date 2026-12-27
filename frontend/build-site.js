@@ -302,9 +302,9 @@ ${heroSection({
 
 <div class="trust-strip">
   <div class="container trust-strip-row">
-    <span class="trust-item">${ICONS.person} Physician recruitment in progress</span>
+    <span class="trust-item">${ICONS.person} Licensed physicians &amp; clinicians</span>
     <span class="trust-item">${ICONS.bilingual} Bilingual: English &amp; French</span>
-    <span class="trust-item">${ICONS.stethoscope} Planned clinic services</span>
+    <span class="trust-item">${ICONS.stethoscope} Same-day walk-in care</span>
     <span class="trust-item">${ICONS.pin} Serving Cornwall, ON</span>
   </div>
 </div>
@@ -753,9 +753,9 @@ ${heroSection({
 
 <div class="trust-strip">
   <div class="container trust-strip-row">
-    <span class="trust-item">${ICONS.person} Recrutement de médecins en cours</span>
+    <span class="trust-item">${ICONS.person} Médecins et cliniciens agréés</span>
     <span class="trust-item">${ICONS.bilingual} Bilingue : français et anglais</span>
-    <span class="trust-item">${ICONS.stethoscope} Services prévus</span>
+    <span class="trust-item">${ICONS.stethoscope} Visites le jour même</span>
     <span class="trust-item">${ICONS.pin} Au service de Cornwall, ON</span>
   </div>
 </div>
