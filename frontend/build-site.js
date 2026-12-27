@@ -341,7 +341,7 @@ ${heroSection({
       <div class="block"><h3>Hours</h3><p>Mon–Sat: 12 pm – 8 pm<br>Sunday: Closed</p></div>
       <div class="block"><h3>Location</h3><p>111 Montreal Rd, Cornwall, ON K6H 1B2</p></div>
       <div class="block"><h3>Phone</h3><p><a href="tel:+16476731718">+1 647 673 1718</a></p></div>
-      <div class="block"><a class="btn btn-secondary" href="about.html#visit-us">Hours &amp; Location</a></div>
+      <div class="block"><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2" target="_blank" rel="noopener">Get Directions</a></div>
     </div>
   </div>
 </section>
@@ -521,7 +521,7 @@ ${pageHeader("Walk-Ins", "Appointment required for walk-in visits.")}
       ${infoRow(ICONS.mail, "Email", `<a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>`)}
       ${infoRow(ICONS.pin, "Location", "111 Montreal Rd, Cornwall, ON K6H 1B2")}
       ${infoRow(ICONS.person, "What to bring", "Your health card and current medications")}
-      <div class="info-actions"><a class="btn btn-primary" href="book-appointment.html">Book an Appointment</a></div>
+      <div class="info-actions"><a class="btn btn-primary" href="book-appointment.html">Book an Appointment</a><a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2" target="_blank" rel="noopener">Get Directions</a></div>
     </div>
   </div>
 </section>
@@ -869,7 +869,7 @@ ${heroSection({
       <div class="block"><h3>Heures</h3><p>Lun–Sam : 12 h – 20 h<br>Dimanche : fermé</p></div>
       <div class="block"><h3>Emplacement</h3><p>111 Montreal Rd, Cornwall, ON K6H 1B2</p></div>
       <div class="block"><h3>Téléphone</h3><p><a href="tel:+16476731718">+1 647 673 1718</a></p></div>
-      <div class="block"><a class="btn btn-secondary" href="about.html#visit-us">Heures et emplacement</a></div>
+      <div class="block"><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2" target="_blank" rel="noopener">Obtenir l'itinéraire</a></div>
     </div>
   </div>
 </section>
@@ -1047,7 +1047,7 @@ ${pageHeader("Visites le jour même", "Rendez-vous requis pour les visites le jo
       ${infoRow(ICONS.mail, "Courriel", `<a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>`)}
       ${infoRow(ICONS.pin, "Emplacement", "111 Montreal Rd, Cornwall, ON K6H 1B2")}
       ${infoRow(ICONS.person, "Quoi apporter", "Votre carte santé et vos médicaments actuels")}
-      <div class="info-actions"><a class="btn btn-primary" href="book-appointment.html">Prendre rendez-vous</a></div>
+      <div class="info-actions"><a class="btn btn-primary" href="book-appointment.html">Prendre rendez-vous</a><a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2" target="_blank" rel="noopener">Obtenir l'itinéraire</a></div>
     </div>
   </div>
 </section>

@@ -542,6 +542,11 @@ guide: The nearest mapped stop is `Montreal Rd. & Lawrence (Port Theatre)`,
 served through Cornwall Transit Route 7 — Montreal. Transit links point to
 the official WayToGo trip planner and Route 7 schedules.
 
+**2026-12-27 — Prominent Get Directions actions.** Added a clear Get Directions
+button to the English and French homepage location strip and to the Walk-Ins
+contact card. The detailed directions, map and transit guidance remain available
+on the About Us Visit Us section.
+
 ## Next things likely to happen
 
 - Finish the backend registration endpoint + wire the frontend form to it.
