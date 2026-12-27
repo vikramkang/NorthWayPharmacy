@@ -306,7 +306,6 @@ pagesEn.index = {
     <div class="hero-feature-text">
       <p class="hero-kicker">Opening soon</p>
       <h1>A new family clinic for Cornwall</h1>
-      <p class="lede">Family medicine at 111 Montreal Rd. Enroll now and we will contact you about the next step.</p>
       <div class="btn-row"><a class="btn btn-primary" href="enroll-now.html">Enroll Now</a></div>
     </div>
     <figure class="hero-feature-media">
@@ -811,7 +810,6 @@ pagesFr.index = {
     <div class="hero-feature-text">
       <p class="hero-kicker">Ouverture bientôt</p>
       <h1>Une nouvelle clinique familiale à Cornwall</h1>
-      <p class="lede">Médecine familiale au 111 Montreal Rd. Inscrivez-vous maintenant et nous vous contacterons pour la suite.</p>
       <div class="btn-row"><a class="btn btn-primary" href="enroll-now.html">S'inscrire</a></div>
     </div>
     <figure class="hero-feature-media">
