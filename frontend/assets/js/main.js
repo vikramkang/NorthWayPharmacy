@@ -5,7 +5,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Top banner ("Accepting new patients"): the build-time string in the
+  // Top banner (clinic development status): the build-time string in the
   // HTML is a no-JS fallback. Fetch the live value so staff can change it
   // from the admin page without a developer re-running the site build.
   var badge = document.querySelector("#site-badge");

@@ -209,7 +209,7 @@ app.delete("/api/team/:id", requireAdmin, (req, res) => {
 
 // ---------------------------------------------------------------------
 // Site settings — small public marketing settings staff can toggle without
-// a code change/rebuild. Today: the "Accepting new patients" top banner.
+// a code change/rebuild. Today: the development-status top banner.
 // ---------------------------------------------------------------------
 
 function validateSettingsUpdate(body) {

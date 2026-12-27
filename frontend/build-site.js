@@ -39,12 +39,11 @@ const T = {
   en: {
     dir: "en", htmlLang: "en",
     phone: "+1 647 673 1718",
-    badge: "Accepting new patients",
+    badge: "Clinic development in progress",
     nav: [
       ["walk-ins.html", "Walk-Ins"],
       ["clinic-services.html", "Clinic Services"],
       ["infusions.html", "Infusions"],
-      ["team.html", "Meet the Team"],
       ...(SHOW_PHARMACY ? [["pharmacy-services.html", "Pharmacy Services"]] : []),
       ["careers.html", "Careers"],
       ["policies.html", "Policies"],
@@ -66,12 +65,11 @@ const T = {
   fr: {
     dir: "fr", htmlLang: "fr",
     phone: "+1 647 673 1718",
-    badge: "Nous acceptons de nouveaux patients",
+    badge: "Développement de la clinique en cours",
     nav: [
       ["walk-ins.html", "Visites le jour même"],
       ["clinic-services.html", "Nos services"],
       ["infusions.html", "Perfusions"],
-      ["team.html", "L'équipe"],
       ...(SHOW_PHARMACY ? [["pharmacy-services.html", "Services de la pharmacie"]] : []),
       ["careers.html", "Carrières"],
       ["policies.html", "Politiques"],
@@ -225,7 +223,6 @@ ${body}
           <li><a href="clinic-services.html">${navLabel(t, "clinic-services.html")}</a></li>
           <li><a href="infusions.html">${navLabel(t, "infusions.html")}</a></li>
           <li><a href="policies.html">${navLabel(t, "policies.html")}</a></li>
-          <li><a href="team.html">${navLabel(t, "team.html")}</a></li>
           <li><a href="about.html">${navLabel(t, "about.html")}</a></li>
         </ul>
       </div>
@@ -307,16 +304,15 @@ pagesEn.index = {
   body: `
 ${heroSection({
   h1: "Cornwall's Family Clinic",
-  primary: { href: "enroll-now.html", label: "Enroll Now" },
-  secondary: { href: "book-appointment.html", label: "Book an Appointment" },
-  image: { src: "../assets/img/home-reception.jpg", alt: "A NorthWay staff member helping a patient at the reception desk" }
+  primary: { href: "careers.html", label: "View Career Opportunities" },
+  secondary: { href: "enroll-now.html", label: "Enroll Now" }
 })}
 
 <div class="trust-strip">
   <div class="container trust-strip-row">
-    <span class="trust-item">${ICONS.person} Licensed physicians &amp; clinicians</span>
+    <span class="trust-item">${ICONS.person} Physician recruitment in progress</span>
     <span class="trust-item">${ICONS.bilingual} Bilingual: English &amp; French</span>
-    <span class="trust-item">${ICONS.stethoscope} Same-day walk-in care</span>
+    <span class="trust-item">${ICONS.stethoscope} Planned clinic services</span>
     <span class="trust-item">${ICONS.pin} Serving Cornwall, ON</span>
   </div>
 </div>
@@ -328,7 +324,6 @@ ${heroSection({
       ${card(ICONS.stethoscope,"b-accent", "Family &amp; Walk-In Clinic", null, "clinic-services.html")}
       ${card(ICONS.cross,"b-accent2", "Walk-Ins &amp; Urgent Care", null, "walk-ins.html")}
       ${card(ICONS.droplet,"b-accent", "Iron Infusions", null, "infusions.html")}
-      ${card(ICONS.person,"b-accent", "Meet the Team", null, "team.html")}
       ${SHOW_PHARMACY ? card(ICONS.pill,"b-accent2", "Pharmacy Services", null, "pharmacy-services.html") : ""}
       ${card(ICONS.bilingual,"b-accent2", "Bilingual Service", null, null)}
     </div>
@@ -360,15 +355,15 @@ ${heroSection({
 
 pagesEn["enroll-now"] = {
   title: "Enroll Now",
-  metaDesc: "Enroll as a new patient at NorthWay Clinics in Cornwall, Ontario.",
+  metaDesc: "Register interest in future NorthWay Clinics services in Cornwall, Ontario.",
   body: `
-${pageHeader("Enroll Now", "New patient registration.")}
+${pageHeader("Enroll Now", "Pre-opening patient registration interest.")}
 
 <section class="reveal">
   <div class="container">
     <div class="callout info">
       <h2>Before you submit</h2>
-      <p>This form is for new-patient registration. It is a request, not a confirmed registration or appointment. NorthWay may contact you to confirm eligibility and availability.</p>
+      <p>NorthWay Clinics is under development and physicians are still being recruited. This form records pre-opening registration interest only. It does not confirm service availability, registration or an appointment.</p>
     </div>
     <h2>New Patient Registration</h2>
     <div class="form-note">Takes about a minute. Submit this form to begin registration.</div>
@@ -445,8 +440,7 @@ ${photoBand("../assets/img/family-physician.jpg", "A family physician checking o
         <div class="icon-badge b-accent">${ICONS.stethoscope}</div>
         <h3>Family Physician Care</h3>
         <p>Check-ups, chronic care, and referrals.</p>
-        <p>Accepting new patients</p>
-        <!-- TODO: confirm current accepting-new-patients status before launch -->
+        <p>Physician recruitment in progress</p>
       </div>
       <div class="card">
         <div class="icon-badge b-accent2">${ICONS.cross}</div>
@@ -710,13 +704,17 @@ ${pageHeader("Policies", "Please review before your visit.")}
 };
 
 pagesEn.team = {
-  title: "Meet the Team",
-  metaDesc: "Meet the doctors and staff at NorthWay Clinics in Cornwall, Ontario.",
+  title: "Team",
+  metaDesc: "NorthWay Clinics is recruiting physicians and clinicians for its Cornwall clinic.",
   body: `
-${pageHeader("Meet the Team", "The doctors and staff at NorthWay.")}
-<section class="reveal" id="team">
+${pageHeader("Our Team", "Physician and clinician recruitment is in progress.")}
+<section class="reveal">
   <div class="container">
-    <div class="team-grid" id="team-list">Loading…</div>
+    <div class="callout info">
+      <h2>Team profiles will be added after recruitment</h2>
+      <p>NorthWay Clinics is developing its Cornwall team. Individual physician and staff profiles will be published only after names, credentials and participation are confirmed.</p>
+      <a class="btn btn-primary" href="careers.html">Explore Career Opportunities</a>
+    </div>
   </div>
 </section>
 `
@@ -732,7 +730,7 @@ ${pageHeader("About Us", "The people behind NorthWay — and how to find us.")}
     <div class="hero-text">
       <!-- TODO: replace with the real practice story once provided -->
       <p>Your family doctor, close to home.</p>
-      <a class="btn btn-secondary" href="team.html">Meet the Team</a>
+      <a class="btn btn-secondary" href="careers.html">View Career Opportunities</a>
     </div>
     <div class="hero-media hero-media--tall">
       <div class="photo-frame">
@@ -835,16 +833,15 @@ pagesFr.index = {
   body: `
 ${heroSection({
   h1: "La clinique familiale de Cornwall",
-  primary: { href: "enroll-now.html", label: "S'inscrire" },
-  secondary: { href: "book-appointment.html", label: "Prendre rendez-vous" },
-  image: { src: "../assets/img/home-reception.jpg", alt: "Un membre du personnel de NorthWay aide une patiente à la réception" }
+  primary: { href: "careers.html", label: "Voir les possibilités de carrière" },
+  secondary: { href: "enroll-now.html", label: "S'inscrire" }
 })}
 
 <div class="trust-strip">
   <div class="container trust-strip-row">
-    <span class="trust-item">${ICONS.person} Médecins et cliniciens agréés</span>
+    <span class="trust-item">${ICONS.person} Recrutement de médecins en cours</span>
     <span class="trust-item">${ICONS.bilingual} Bilingue : français et anglais</span>
-    <span class="trust-item">${ICONS.stethoscope} Visites le jour même</span>
+    <span class="trust-item">${ICONS.stethoscope} Services prévus</span>
     <span class="trust-item">${ICONS.pin} Au service de Cornwall, ON</span>
   </div>
 </div>
@@ -856,7 +853,6 @@ ${heroSection({
       ${card(ICONS.stethoscope,"b-accent", "Clinique familiale et visites le jour même", null, "clinic-services.html")}
       ${card(ICONS.cross,"b-accent2", "Visites le jour même et urgences", null, "walk-ins.html")}
       ${card(ICONS.droplet,"b-accent", "Perfusions de fer", null, "infusions.html")}
-      ${card(ICONS.person,"b-accent", "Rencontrer l'équipe", null, "team.html")}
       ${SHOW_PHARMACY ? card(ICONS.pill,"b-accent2", "Services de pharmacie", null, "pharmacy-services.html") : ""}
       ${card(ICONS.bilingual,"b-accent2", "Service bilingue", null, null)}
     </div>
@@ -890,12 +886,12 @@ pagesFr["enroll-now"] = {
   title: "S'inscrire",
   metaDesc: "Inscrivez-vous comme nouveau patient aux Cliniques NorthWay à Cornwall, en Ontario.",
   body: `
-${pageHeader("S'inscrire", "Inscription des nouveaux patients.")}
+${pageHeader("S'inscrire", "Manifester votre intérêt avant l'ouverture.")}
 <section class="reveal">
   <div class="container">
     <div class="callout info">
       <h2>Avant de soumettre</h2>
-      <p>Ce formulaire est destiné à l'inscription des nouveaux patients. Il constitue une demande, pas une inscription ou un rendez-vous confirmé. NorthWay pourrait communiquer avec vous pour confirmer l'admissibilité et les disponibilités.</p>
+      <p>Les Cliniques NorthWay sont en développement et recrutent actuellement des médecins. Ce formulaire enregistre uniquement un intérêt avant l'ouverture. Il ne confirme ni les services, ni l'inscription, ni un rendez-vous.</p>
     </div>
     <h2>Inscription des nouveaux patients</h2>
     <div class="form-note">Environ une minute. Soumettez ce formulaire pour commencer l'inscription.</div>
@@ -1231,13 +1227,17 @@ ${pageHeader("Politiques", "À lire avant votre visite.")}
 };
 
 pagesFr.team = {
-  title: "Rencontrer l'équipe",
-  metaDesc: "Rencontrez les médecins et le personnel des Cliniques NorthWay à Cornwall, en Ontario.",
+  title: "Notre équipe",
+  metaDesc: "Les Cliniques NorthWay recrutent des médecins et des cliniciens pour leur clinique de Cornwall.",
   body: `
-${pageHeader("Rencontrer l'équipe", "Les médecins et le personnel de NorthWay.")}
-<section class="reveal" id="team">
+${pageHeader("Notre équipe", "Le recrutement des médecins et des cliniciens est en cours.")}
+<section class="reveal">
   <div class="container">
-    <div class="team-grid" id="team-list">Chargement…</div>
+    <div class="callout info">
+      <h2>Les profils seront ajoutés après le recrutement</h2>
+      <p>Les Cliniques NorthWay constituent leur équipe à Cornwall. Les profils individuels ne seront publiés qu'après confirmation des noms, des titres professionnels et de la participation.</p>
+      <a class="btn btn-primary" href="careers.html">Voir les possibilités de carrière</a>
+    </div>
   </div>
 </section>
 `
@@ -1253,7 +1253,7 @@ ${pageHeader("À propos de nous", "Les gens derrière NorthWay — et comment no
     <div class="hero-text">
       <!-- TODO: replace with the real practice story once provided -->
       <p>Votre médecin de famille, près de chez vous.</p>
-      <a class="btn btn-secondary" href="team.html">Rencontrer l'équipe</a>
+      <a class="btn btn-secondary" href="careers.html">Voir les possibilités de carrière</a>
     </div>
     <div class="hero-media hero-media--tall">
       <div class="photo-frame">
@@ -1360,6 +1360,7 @@ function writeSite() {
   // still lands somewhere useful, instead of a straight 404.
   const RETIRED_REDIRECTS = {
     "register.html": "enroll-now.html",
+    "team.html": "careers.html",
     "urgent-care.html": "walk-ins.html#urgent-care",
     "long-term-care.html": "clinic-services.html",
     "pharmacy-services.html": "clinic-services.html",

@@ -1,6 +1,6 @@
 // Site settings — small, public, non-patient marketing settings that staff
 // can change without a developer editing code and re-running the site
-// generator. Today this is just the "Accepting new patients" top banner;
+// generator. Today this is just the development-status top banner;
 // see ProjectDocs/Architecture.md §7 before growing this into anything more
 // than a handful of simple marketing toggles/strings.
 
@@ -13,8 +13,8 @@ const FILE = path.join(DATA_DIR, "site-settings.json");
 const DEFAULTS = {
   banner: {
     enabled: true,
-    textEn: "Accepting new patients",
-    textFr: "Nous acceptons de nouveaux patients"
+    textEn: "Clinic development in progress",
+    textFr: "Développement de la clinique en cours"
   },
   updatedAt: null
 };

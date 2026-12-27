@@ -547,6 +547,14 @@ button to the English and French homepage location strip and to the Walk-Ins
 contact card. The detailed directions, map and transit guidance remain available
 on the About Us Visit Us section.
 
+**2026-12-27 — Pre-opening clinic and recruitment status.** Removed fictional
+physician and pharmacist profiles, cleared the top banner, and replaced
+"Accepting new patients" / licensed-clinician claims with development and
+physician-recruitment language. Enroll Now now records pre-opening patient
+interest and does not imply confirmed availability or appointments. Team pages
+redirect or explain that profiles will be added after recruitment. No building
+or staff photographs are presented as current NorthWay assets.
+
 ## Next things likely to happen
 
 - Finish the backend registration endpoint + wire the frontend form to it.

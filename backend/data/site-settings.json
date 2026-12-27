@@ -1,8 +1,8 @@
 {
   "banner": {
     "enabled": true,
-    "textEn": "Accepting new patients",
-    "textFr": "Nous acceptons de nouveaux patients"
+    "textEn": "Clinic development in progress",
+    "textFr": "Développement de la clinique en cours"
   },
   "updatedAt": null
 }
