@@ -70,9 +70,9 @@ these rules win over convenience or speed.
   `RETIRED_REDIRECTS`. Ask whether a new page can be a section of an existing
   one before adding another nav item. (Hamburger menu kicks in below 1100px;
   the French desktop nav has ~15px to spare, so re-measure it after any nav change.)
-- **No scrolling ribbon.** The site-wide no-show ribbon was removed in the
-  2026-12-27 design pass (client decision). The fee lives on the Policies page
-  and in the home page "Hours and fees" list only.
+- **Scrolling no-show ribbon stays.** It sits above the header on every page
+  (client decision, confirmed 2026-12-27 after a design pass removed it). The
+  fee also appears on the Policies page and in the home page "Hours and fees".
 - **Policies page** (`policies.html`): Late Cancellation & No-Show (fee in
   `NO_SHOW_FEE`, currently $50 CAD / 24h notice — fee confirmed by the client
   2026-12-27; the 24h notice period still came from maplecures.ca) and Respectful Environment (generic
@@ -81,9 +81,11 @@ these rules win over convenience or speed.
 - **Hours:** Mon–Sat 12:00 pm – 8:00 pm, Sunday closed. Hours appear in the
   footer, the home page "Hours and fees" list, and the About Us table (EN + FR)
   — change all together.
-- **Clinic status wording:** never state explicitly that the clinic is not
-  open — no "opening soon", "before we open", "when we open", "pre-opening"
-  (Guriqbal Singh, 2026-12-27). Say what the clinic offers and what happens
+- **Clinic status wording:** "Opening soon" appears exactly once on the whole
+  site — the kicker above the home page h1 (`.hero-kicker`, EN "Opening soon"
+  / FR "Ouverture bientôt"). Nowhere else say that the clinic is not open:
+  no "before we open", "when we open", "pre-opening" (Guriqbal Singh and
+  client, 2026-12-27). Elsewhere say what the clinic offers and what happens
   after enrollment ("we contact you about the next step"). Do not add an
   opening date or month without the client.
 - **Internal/engineering notes are HTML comments, never on-page boxes.**

@@ -25,7 +25,7 @@ const BUILD_ID = Date.now().toString(36); // cache-buster so browsers fetch the 
 // Pharmacy Services page (+ Long-Term Care section), nav item and home card.
 // Note: hero/trust-strip wording is clinic-only; review it when re-enabling.
 const SHOW_PHARMACY = false;
-// No-show policy details (shown on the Policies page and the home page "Hours and fees").
+// No-show policy details (shown in the scrolling ribbon on every page, on the Policies page, and in the home page "Hours and fees").
 // Fee confirmed by the client 2026-12-27. The 24h notice period came from maplecures.ca.
 const NO_SHOW_FEE = { en: "$50", fr: "50 $" };
 const SITE_ORIGIN = "https://vikramkang.github.io/NorthWayPharmacy";
@@ -55,6 +55,8 @@ const T = {
     footerAddress: "111 Montreal Rd, Cornwall, ON K6H 1B2",
     privacy: "Privacy Policy",
     rights: "NorthWay Clinics. All rights reserved.",
+    ribbon: (fee) => `Please note: cancellations with less than 24 hours’ notice, or missed appointments without prior notice, may be subject to a ${fee} no-show fee.`,
+    ribbonLink: "View policy", ribbonPause: "Pause", ribbonPlay: "Play", ribbonLabel: "Important notice",
     skip: "Skip to main content"
   },
   fr: {
@@ -76,6 +78,8 @@ const T = {
     footerAddress: "111 Montreal Rd, Cornwall, ON K6H 1B2",
     privacy: "Politique de confidentialité",
     rights: "Cliniques NorthWay. Tous droits réservés.",
+    ribbon: (fee) => `Veuillez noter que toute annulation faite moins de 24 heures à l’avance, ou tout rendez-vous manqué sans préavis, peut entraîner des frais de ${fee} pour absence.`,
+    ribbonLink: "Voir la politique", ribbonPause: "Pause", ribbonPlay: "Lecture", ribbonLabel: "Avis important",
     skip: "Passer au contenu principal"
   }
 };
@@ -168,6 +172,15 @@ function layout({ lang, slug, title, metaDesc, body }) {
   </div>
 </div>
 
+
+<div class="ribbon" role="region" aria-label="${t.ribbonLabel}">
+  <div class="ribbon-viewport">
+  <div class="ribbon-track" id="ribbon-track">
+    ${[0,1,2,3].map(i => `<span class="ribbon-item"${i ? ' aria-hidden="true"' : ""}>${t.ribbon(NO_SHOW_FEE[lang])} <a href="policies.html#late-cancellation"${i ? ' tabindex="-1"' : ""}>${t.ribbonLink}</a></span>`).join("\n    ")}
+  </div>
+  </div>
+  <button type="button" class="ribbon-pause" id="ribbon-pause" aria-pressed="false" data-pause="${t.ribbonPause}" data-play="${t.ribbonPlay}">${t.ribbonPause}</button>
+</div>
 
 <header class="site-header">
   <div class="container header-inner">
@@ -283,13 +296,15 @@ pagesEn.index = {
   metaDesc: "A new family clinic for Cornwall, Ontario, at 111 Montreal Rd. Family medicine, walk-in visits by appointment, and iron infusions, in English and French.",
   body: `
 <!-- Home page, redesigned 2026-12-27 (design pass, client-approved brief):
-     never state that the clinic is not open (Guriqbal Singh, 2026-12-27; see
+     the status kicker above this h1 is the only place on the whole site that
+     says the clinic has not opened yet (client decision 2026-12-27; see
      Rules.md "Clinic status wording"); client's own stock photos; the
      no-show ribbon moved to the Policies page. Eight sections, each one
      answering one question. Keep copy short (Rules.md §2). -->
 <section class="hero-feature">
   <div class="container hero-feature-grid">
     <div class="hero-feature-text">
+      <p class="hero-kicker">Opening soon</p>
       <h1>A new family clinic for Cornwall</h1>
       <p class="lede">Family medicine at 111 Montreal Rd. Enroll now and we will contact you about the next step.</p>
       <div class="btn-row"><a class="btn btn-primary" href="enroll-now.html">Enroll Now</a></div>
@@ -794,6 +809,7 @@ pagesFr.index = {
 <section class="hero-feature">
   <div class="container hero-feature-grid">
     <div class="hero-feature-text">
+      <p class="hero-kicker">Ouverture bientôt</p>
       <h1>Une nouvelle clinique familiale à Cornwall</h1>
       <p class="lede">Médecine familiale au 111 Montreal Rd. Inscrivez-vous maintenant et nous vous contacterons pour la suite.</p>
       <div class="btn-row"><a class="btn btn-primary" href="enroll-now.html">S'inscrire</a></div>

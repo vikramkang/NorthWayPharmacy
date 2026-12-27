@@ -585,6 +585,12 @@ Montreal Rd. Enroll now and we will contact you about the next step." /
 page (Guriqbal's own copy): lede "Pre-opening patient registration interest."
 — flagged to the client, not changed.
 
+**2026-12-27 — Ribbon back; "Opening soon" once.** Client: the scrolling
+no-show ribbon was a deliberate decision — restored on every page (markup,
+T strings, CSS, Pause/Play JS, from commit ab2856a~1). "Opening soon" now
+appears exactly once: a `.hero-kicker` line above the home page h1 (EN/FR).
+Nowhere else may the site say the clinic is not open. Rules.md updated.
+
 ## Next things likely to happen
 
 - Finish the backend registration endpoint + wire the frontend form to it.
