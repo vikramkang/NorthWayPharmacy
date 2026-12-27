@@ -59,7 +59,7 @@ these rules win over convenience or speed.
   flagged twice by the user — treat it as a hard rule, not a style
   preference.
 - **Fewer top-level nav items, not more.** Nav: Walk-Ins, Clinic Services,
-  Meet the Team, Careers, Policies, About Us, plus the "Book an Appointment" CTA (no
+  Infusions, Meet the Team, Careers, Policies, About Us, plus the "Book an Appointment" CTA (no
   "Home" tab — the logo goes home). The business is **clinic only for now**;
   Pharmacy pages are kept in source but hidden behind `SHOW_PHARMACY = false`
   at the top of `build-site.js` (set `true` + rebuild to restore; review the
@@ -68,7 +68,8 @@ these rules win over convenience or speed.
   Us. Retired URLs (`register`, `urgent-care`, `long-term-care`,
   `pharmacy-services`, `visit-us`) are one-line meta-refresh redirects via
   `RETIRED_REDIRECTS`. Ask whether a new page can be a section of an existing
-  one before adding another nav item. (Hamburger menu kicks in below 1040px.)
+  one before adding another nav item. (Hamburger menu kicks in below 1100px;
+  the French desktop nav has ~15px to spare, so re-measure it after any nav change.)
 - **Policies page** (`policies.html`): Late Cancellation & No-Show (fee in
   `NO_SHOW_FEE`, currently $50 CAD / 24h notice — fee confirmed by the client
   2026-12-27; the 24h notice period still came from maplecures.ca) and Respectful Environment (generic

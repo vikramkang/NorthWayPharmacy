@@ -493,6 +493,19 @@ Same value in both languages.
 $80 copied from maplecures.ca). One constant, `NO_SHOW_FEE` in `build-site.js`,
 feeds the ribbon on every page and the Policies page (EN "$50", FR "50 $").
 
+**2026-12-27 — Iron Infusions tab.** New `infusions.html` (EN "Infusions" /
+FR "Perfusions") after Clinic Services in the nav, plus a footer link and a
+home card. Iron only (Monoferric, Venofer), modelled on the *process* at
+idealhealthgroup.ca/ideal-infusions — no copy, prices, or form taken. Flow:
+doctor faxes or emails prescription + referral -> we call the patient -> book -> visit.
+Their contact form asked for health card / DOB / sex at birth; deliberately
+not copied (Rules.md §1). No referral form (client decision): the doctor
+sends their own referral by fax or email, never through the site.
+Placeholders: [MONOFERRIC FEE], [VENOFER FEE], [FAX NUMBER] (+ FR). Open:
+fees, fax, who infuses (nurse?), OHIP wording.
+The 8th nav item wrapped the CTA, so desktop nav is now gap 12px / 15px font
+and the hamburger starts below 1100px (was 1040px). French nav has ~15px spare.
+
 ## Next things likely to happen
 
 - Finish the backend registration endpoint + wire the frontend form to it.

@@ -41,6 +41,7 @@ const T = {
     nav: [
       ["walk-ins.html", "Walk-Ins"],
       ["clinic-services.html", "Clinic Services"],
+      ["infusions.html", "Infusions"],
       ["team.html", "Meet the Team"],
       ...(SHOW_PHARMACY ? [["pharmacy-services.html", "Pharmacy Services"]] : []),
       ["careers.html", "Careers"],
@@ -66,6 +67,7 @@ const T = {
     nav: [
       ["walk-ins.html", "Visites le jour même"],
       ["clinic-services.html", "Nos services"],
+      ["infusions.html", "Perfusions"],
       ["team.html", "L'équipe"],
       ...(SHOW_PHARMACY ? [["pharmacy-services.html", "Services de la pharmacie"]] : []),
       ["careers.html", "Carrières"],
@@ -216,6 +218,7 @@ ${body}
           <li><a href="book-appointment.html">${navLabel(t, "book-appointment.html")}</a></li>
           <li><a href="walk-ins.html">${navLabel(t, "walk-ins.html")}</a></li>
           <li><a href="clinic-services.html">${navLabel(t, "clinic-services.html")}</a></li>
+          <li><a href="infusions.html">${navLabel(t, "infusions.html")}</a></li>
           <li><a href="policies.html">${navLabel(t, "policies.html")}</a></li>
           <li><a href="team.html">${navLabel(t, "team.html")}</a></li>
           <li><a href="about.html">${navLabel(t, "about.html")}</a></li>
@@ -319,6 +322,7 @@ ${heroSection({
     <div class="card-grid">
       ${card(ICONS.stethoscope,"b-accent", "Family &amp; Walk-In Clinic", null, "clinic-services.html")}
       ${card(ICONS.cross,"b-accent2", "Walk-Ins &amp; Urgent Care", null, "walk-ins.html")}
+      ${card(ICONS.droplet,"b-accent", "Iron Infusions", null, "infusions.html")}
       ${card(ICONS.person,"b-accent", "Meet the Team", null, "team.html")}
       ${SHOW_PHARMACY ? card(ICONS.pill,"b-accent2", "Pharmacy Services", null, "pharmacy-services.html") : ""}
       ${card(ICONS.bilingual,"b-accent2", "Bilingual Service", null, null)}
@@ -625,6 +629,62 @@ ${pageHeader("Join the NorthWay Team", "We'd love to connect.")}
 `
 };
 
+pagesEn.infusions = {
+  title: "Iron Infusions",
+  metaDesc: "Prescribed iron infusions at NorthWay Clinics in Cornwall, Ontario. Your doctor faxes or emails a referral and we call you to book.",
+  body: `
+<!-- INTERNAL NOTE: Iron infusion service, added 2026-12-27. Modelled on the
+     process at idealhealthgroup.ca/ideal-infusions; no copy taken. Still to
+     confirm with the client: the two fees, the fax number, who gives the
+     infusion (nurse?), and the OHIP/insurance wording. No referral form and
+     no online form, on purpose: the doctor sends their own referral by fax or
+     email. A referral carries health information (Rules.md §1), so it never
+     goes through this website. -->
+${pageHeader("Iron Infusions", "By prescription, here in Cornwall.")}
+<section class="reveal">
+  <div class="container">
+    <h2>How it works</h2>
+    <div class="card-grid">
+      ${card(ICONS.stethoscope,"b-accent", "1. Your doctor refers you", "Your doctor faxes or emails us a prescription and referral.")}
+      ${card(ICONS.phone,"b-accent2", "2. We call you", "We confirm your prescription, insurance, and fee.")}
+      ${card(ICONS.clock,"b-accent", "3. You book", "We book your infusion at a time that suits you.")}
+      ${card(ICONS.droplet,"b-accent2", "4. Your infusion", "Bring your health card to your visit.")}
+    </div>
+  </div>
+</section>
+
+<section class="reveal" id="fees">
+  <div class="container">
+    <h2>Fees</h2>
+    <div class="info-card">
+      <p class="info-intro">The infusion fee is not covered by OHIP. We give you a receipt for your private insurance.</p>
+      ${infoRow(ICONS.droplet, "Monoferric infusion", "[MONOFERRIC FEE]")}
+      ${infoRow(ICONS.droplet, "Venofer infusion", "[VENOFER FEE]")}
+      ${infoRow(ICONS.pill, "Iron medication", "Filled as a prescription. Your drug plan may cover it.")}
+    </div>
+  </div>
+</section>
+
+<section class="reveal" id="for-doctors">
+  <div class="container">
+    <h2>For doctors</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="icon-badge b-accent">${ICONS.box}</div>
+        <h3>Send a referral</h3>
+        <p>Fax the prescription and referral to [FAX NUMBER], or email <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge b-accent2">${ICONS.mail}</div>
+        <h3>Questions?</h3>
+        <p>Call <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+`
+};
+
 pagesEn.policies = {
   title: "Policies",
   metaDesc: "Clinic policies at NorthWay Clinics: late cancellation and no-show, and our respectful environment policy.",
@@ -789,6 +849,7 @@ ${heroSection({
     <div class="card-grid">
       ${card(ICONS.stethoscope,"b-accent", "Clinique familiale et visites le jour même", null, "clinic-services.html")}
       ${card(ICONS.cross,"b-accent2", "Visites le jour même et urgences", null, "walk-ins.html")}
+      ${card(ICONS.droplet,"b-accent", "Perfusions de fer", null, "infusions.html")}
       ${card(ICONS.person,"b-accent", "Rencontrer l'équipe", null, "team.html")}
       ${SHOW_PHARMACY ? card(ICONS.pill,"b-accent2", "Services de pharmacie", null, "pharmacy-services.html") : ""}
       ${card(ICONS.bilingual,"b-accent2", "Service bilingue", null, null)}
@@ -1089,6 +1150,57 @@ ${pageHeader("Joignez-vous à l'équipe NorthWay", "Nous aimerions faire votre c
     </form>
     <div class="callout info" id="careers-confirmation" hidden><h3>Merci</h3><p>Nous avons bien reçu votre candidature et vous contacterons si votre profil correspond.</p></div>
     <div class="callout warn" id="careers-error" hidden><p>Une erreur est survenue. Veuillez réessayer ou envoyer votre CV par courriel.</p></div>
+  </div>
+</section>
+`
+};
+
+pagesFr.infusions = {
+  title: "Perfusions de fer",
+  metaDesc: "Perfusions de fer sur ordonnance aux Cliniques NorthWay à Cornwall, en Ontario. Votre médecin nous envoie une demande par télécopieur ou par courriel, et nous vous appelons.",
+  body: `
+<!-- INTERNAL NOTE: working French translation, not certified — needs a
+     review pass (Rules.md §2). Same open items as the English page. -->
+${pageHeader("Perfusions de fer", "Sur ordonnance, ici à Cornwall.")}
+<section class="reveal">
+  <div class="container">
+    <h2>Comment ça fonctionne</h2>
+    <div class="card-grid">
+      ${card(ICONS.stethoscope,"b-accent", "1. Votre médecin vous dirige", "Votre médecin nous envoie une ordonnance et une demande par télécopieur ou par courriel.")}
+      ${card(ICONS.phone,"b-accent2", "2. Nous vous appelons", "Nous confirmons l'ordonnance, l'assurance et les frais.")}
+      ${card(ICONS.clock,"b-accent", "3. Vous réservez", "Nous fixons votre perfusion au moment qui vous convient.")}
+      ${card(ICONS.droplet,"b-accent2", "4. Votre perfusion", "Apportez votre carte santé à votre visite.")}
+    </div>
+  </div>
+</section>
+
+<section class="reveal" id="fees">
+  <div class="container">
+    <h2>Frais</h2>
+    <div class="info-card">
+      <p class="info-intro">Les frais de perfusion ne sont pas couverts par l'Assurance-santé de l'Ontario (OHIP). Nous vous remettons un reçu pour votre assurance privée.</p>
+      ${infoRow(ICONS.droplet, "Perfusion de Monoferric", "[FRAIS MONOFERRIC]")}
+      ${infoRow(ICONS.droplet, "Perfusion de Venofer", "[FRAIS VENOFER]")}
+      ${infoRow(ICONS.pill, "Médicament (fer)", "Rempli comme une ordonnance. Votre régime d'assurance médicaments peut le couvrir.")}
+    </div>
+  </div>
+</section>
+
+<section class="reveal" id="for-doctors">
+  <div class="container">
+    <h2>Pour les médecins</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="icon-badge b-accent">${ICONS.box}</div>
+        <h3>Envoyer une demande</h3>
+        <p>Télécopiez l'ordonnance et la demande au [NUMÉRO DE TÉLÉCOPIEUR], ou écrivez à <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge b-accent2">${ICONS.mail}</div>
+        <h3>Des questions?</h3>
+        <p>Appelez le <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
+      </div>
+    </div>
   </div>
 </section>
 `

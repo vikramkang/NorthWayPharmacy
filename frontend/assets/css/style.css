@@ -176,7 +176,7 @@ nav.main-nav a.nav-cta::after { display: none; }
 }
 .nav-toggle:hover { background: var(--accent-light); }
 
-@media (max-width: 1040px) {
+@media (max-width: 1100px) {
   nav.main-nav {
     display: none; width: 100%;
     animation: navDrop 0.2s var(--ease);
@@ -220,7 +220,7 @@ nav.main-nav a.nav-cta {
   transition: background 0.18s var(--ease), transform 0.18s var(--ease);
 }
 nav.main-nav a.nav-cta:hover { background: var(--accent-dark); transform: translateY(-1px); }
-@media (max-width: 1040px) {
+@media (max-width: 1100px) {
   nav.main-nav a.nav-cta { display: inline-block; margin-top: 6px; }
 }
 
@@ -573,10 +573,14 @@ footer.site-footer li a { display: inline-block; padding: 10px 0; }  /* 44px hit
 .info-value a:hover { text-decoration: underline; }
 .info-actions { text-align: center; margin-top: 22px; }
 
-/* Keep the 7-item desktop nav on one line between the hamburger breakpoint and wide screens */
-@media (min-width: 1041px) and (max-width: 1180px) {
-  nav.main-nav ul { gap: 14px; }
+/* Keep the 8-item desktop nav on one line. The header has ~840px for the nav
+   once the container reaches --max; the French labels need ~825px at these
+   sizes. Below 1100px the hamburger menu takes over (see the max-width: 1100px
+   queries above). Re-measure the French nav if you add or rename an item. */
+@media (min-width: 1101px) {
+  nav.main-nav ul { gap: 12px; }
   nav.main-nav a { font-size: 15px; }
+  nav.main-nav a.nav-cta { padding: 9px 16px; }
 }
 
 /* ---------- Map block (About Us) ---------- */
