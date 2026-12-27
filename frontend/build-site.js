@@ -39,7 +39,6 @@ const T = {
   en: {
     dir: "en", htmlLang: "en",
     phone: "+1 647 673 1718",
-    badge: "Clinic development in progress",
     nav: [
       ["walk-ins.html", "Walk-Ins"],
       ["clinic-services.html", "Clinic Services"],
@@ -48,8 +47,7 @@ const T = {
       ["careers.html", "Careers"],
       ["policies.html", "Policies"],
       ["about.html", "About Us"],
-      ["enroll-now.html", "Enroll Now"],
-      ["book-appointment.html", "Book an Appointment"]
+      ["enroll-now.html", "Enroll Now"]
     ],
     footerHours: "Hours",
     footerHoursLines: ["Mon–Sat: 12:00 pm – 8:00 pm", "Sunday: Closed"],
@@ -65,7 +63,6 @@ const T = {
   fr: {
     dir: "fr", htmlLang: "fr",
     phone: "+1 647 673 1718",
-    badge: "Développement de la clinique en cours",
     nav: [
       ["walk-ins.html", "Visites le jour même"],
       ["clinic-services.html", "Nos services"],
@@ -74,8 +71,7 @@ const T = {
       ["careers.html", "Carrières"],
       ["policies.html", "Politiques"],
       ["about.html", "À propos"],
-      ["enroll-now.html", "S'inscrire"],
-      ["book-appointment.html", "Prendre rendez-vous"]
+      ["enroll-now.html", "S'inscrire"]
     ],
     footerHours: "Heures d'ouverture",
     footerHoursLines: ["Lun–Sam : 12 h – 20 h", "Dimanche : fermé"],
@@ -139,7 +135,7 @@ function layout({ lang, slug, title, metaDesc, body }) {
   const t = T[lang];
   const navLinks = t.nav.map(([href, label]) => {
     const current = href === slug + ".html";
-    const isCta = href === "enroll-now.html" || href === "book-appointment.html";
+    const isCta = href === "enroll-now.html";
     const classAttr = isCta ? ' class="nav-cta"' : "";
     return `<li><a href="${href}"${classAttr}${current ? ' aria-current="page"' : ""}>${label}</a></li>`;
   }).join("\n            ");
@@ -171,7 +167,6 @@ function layout({ lang, slug, title, metaDesc, body }) {
 
 <div class="topbar">
   <div class="container">
-    <span class="badge" id="site-badge">${t.badge}</span>
     <div style="display:flex; align-items:center; gap:18px;">
       <a href="tel:${t.phone.replace(/[^0-9+]/g, "") || "#"}">${t.phone}</a>
       <span class="lang-toggle"></span>
@@ -218,7 +213,6 @@ ${body}
         <h4>${t.footerQuick}</h4>
         <ul>
           <li><a href="enroll-now.html">${lang === "en" ? "Enroll Now" : "S'inscrire"}</a></li>
-          <li><a href="book-appointment.html">${navLabel(t, "book-appointment.html")}</a></li>
           <li><a href="walk-ins.html">${navLabel(t, "walk-ins.html")}</a></li>
           <li><a href="clinic-services.html">${navLabel(t, "clinic-services.html")}</a></li>
           <li><a href="infusions.html">${navLabel(t, "infusions.html")}</a></li>
@@ -361,12 +355,7 @@ ${pageHeader("Enroll Now", "Pre-opening patient registration interest.")}
 
 <section class="reveal">
   <div class="container">
-    <div class="callout info">
-      <h2>Before you submit</h2>
-      <p>NorthWay Clinics is under development and physicians are still being recruited. This form records pre-opening registration interest only. It does not confirm service availability, registration or an appointment.</p>
-    </div>
     <h2>New Patient Registration</h2>
-    <div class="form-note">Takes about a minute. Submit this form to begin registration.</div>
     <form class="stack" id="register-form" novalidate>
       <div class="field"><label for="reg-for">Who is this for?</label><select id="reg-for" name="registeringFor" required><option value="">Select one</option><option value="self">Myself</option><option value="dependent">My child or a dependent</option></select><p class="hint">A parent or guardian must register a child.</p></div>
       <div class="field"><label for="full-name">Full name</label><input type="text" id="full-name" name="fullName" required autocomplete="name"></div>
@@ -457,7 +446,6 @@ ${photoBand("../assets/img/family-physician.jpg", "A family physician checking o
 
     <div class="btn-row">
       <a class="btn btn-primary" href="enroll-now.html">Enroll Now</a>
-      <a class="btn btn-secondary" href="book-appointment.html">Book an Appointment</a>
     </div>
   </div>
 </section>
@@ -515,7 +503,7 @@ ${pageHeader("Walk-Ins", "Appointment required for walk-in visits.")}
       ${infoRow(ICONS.mail, "Email", `<a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>`)}
       ${infoRow(ICONS.pin, "Location", "111 Montreal Rd, Cornwall, ON K6H 1B2")}
       ${infoRow(ICONS.person, "What to bring", "Your health card and current medications")}
-      <div class="info-actions"><a class="btn btn-primary" href="book-appointment.html">Book an Appointment</a><a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2" target="_blank" rel="noopener">Get Directions</a></div>
+      <div class="info-actions"><a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2" target="_blank" rel="noopener">Get Directions</a></div>
     </div>
   </div>
 </section>
@@ -889,12 +877,7 @@ pagesFr["enroll-now"] = {
 ${pageHeader("S'inscrire", "Manifester votre intérêt avant l'ouverture.")}
 <section class="reveal">
   <div class="container">
-    <div class="callout info">
-      <h2>Avant de soumettre</h2>
-      <p>Les Cliniques NorthWay sont en développement et recrutent actuellement des médecins. Ce formulaire enregistre uniquement un intérêt avant l'ouverture. Il ne confirme ni les services, ni l'inscription, ni un rendez-vous.</p>
-    </div>
     <h2>Inscription des nouveaux patients</h2>
-    <div class="form-note">Environ une minute. Soumettez ce formulaire pour commencer l'inscription.</div>
     <form class="stack" id="register-form" novalidate>
       <div class="field"><label for="reg-for">Pour qui est-ce?</label><select id="reg-for" name="registeringFor" required><option value="">Choisir une option</option><option value="self">Moi-même</option><option value="dependent">Mon enfant ou une personne à charge</option></select><p class="hint">Un parent ou tuteur doit inscrire un enfant.</p></div>
       <div class="field"><label for="full-name">Nom complet</label><input type="text" id="full-name" name="fullName" required autocomplete="name"></div>
@@ -985,7 +968,6 @@ ${photoBand("../assets/img/family-physician.jpg", "Un médecin de famille examin
 
     <div class="btn-row">
       <a class="btn btn-primary" href="enroll-now.html">S'inscrire</a>
-      <a class="btn btn-secondary" href="book-appointment.html">Prendre rendez-vous</a>
     </div>
   </div>
 </section>
@@ -1043,7 +1025,7 @@ ${pageHeader("Visites le jour même", "Rendez-vous requis pour les visites le jo
       ${infoRow(ICONS.mail, "Courriel", `<a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>`)}
       ${infoRow(ICONS.pin, "Emplacement", "111 Montreal Rd, Cornwall, ON K6H 1B2")}
       ${infoRow(ICONS.person, "Quoi apporter", "Votre carte santé et vos médicaments actuels")}
-      <div class="info-actions"><a class="btn btn-primary" href="book-appointment.html">Prendre rendez-vous</a><a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2" target="_blank" rel="noopener">Obtenir l'itinéraire</a></div>
+      <div class="info-actions"><a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2" target="_blank" rel="noopener">Obtenir l'itinéraire</a></div>
     </div>
   </div>
 </section>
