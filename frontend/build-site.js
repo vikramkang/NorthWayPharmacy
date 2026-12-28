@@ -282,8 +282,9 @@ function pageHeader(h1, lede) {
 // and moved into assets/img/ — see memory.md for the resize/compress
 // pipeline). Nothing here depicts a real, named NorthWay clinician; they're
 // generic/illustrative only.
-function photoBand(src, alt) {
-  return `<div class="container"><div class="photo-frame photo-band"><img src="${src}" alt="${alt}" loading="lazy" width="1400" height="800"></div></div>`;
+function photoBand(src, alt, tag) {
+  const badge = tag ? `<span class="photo-tag">${tag}</span>` : "";
+  return `<div class="container"><div class="photo-frame photo-band"><img src="${src}" alt="${alt}" loading="lazy" width="1400" height="800">${badge}</div></div>`;
 }
 
 // ---------------------------------------------------------------------
@@ -401,7 +402,8 @@ pagesEn["enroll-now"] = {
 ${pageHeader("Enroll Now", "Pre-opening patient registration interest.")}
 
 <section class="reveal">
-  <div class="container">
+  <div class="container enroll-grid">
+    <div>
     <h2>New Patient Registration</h2>
     <form class="stack" id="register-form" novalidate>
       <div class="field"><label for="reg-for">Who is this for?</label><select id="reg-for" name="registeringFor" required><option value="">Select one</option><option value="self">Myself</option><option value="dependent">My child or a dependent</option></select><p class="hint">A parent or guardian must register a child.</p></div>
@@ -416,6 +418,16 @@ ${pageHeader("Enroll Now", "Pre-opening patient registration interest.")}
       <p class="hint" id="form-error" hidden>Something went wrong. Please call <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
     </form>
     <div class="callout info" id="form-confirmation" hidden><h2>Thank you</h2><p>Your registration request has been submitted. We will contact you about the next step.</p></div>
+    </div>
+    <aside class="enroll-aside">
+      <h3>Before you start</h3>
+      <ul class="policy-list">
+        <li>It takes about a minute.</li>
+        <li>We ask for your name, gender, phone, email, and address only. No health information.</li>
+        <li>Staff review your request and contact you to confirm your registration.</li>
+      </ul>
+      <p class="hint">Questions? Call <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
+    </aside>
   </div>
 </section>
 `
@@ -468,7 +480,7 @@ pagesEn["clinic-services"] = {
   metaDesc: "Family physician, walk-in, and urgent care services at NorthWay Clinics.",
   body: `
 ${pageHeader("Clinic Services", "Family medicine and urgent care.")}
-${photoBand("../assets/img/family-physician.jpg", "A family physician checking on a happy baby, held by their smiling parent")}
+${photoBand("../assets/img/family-physician.jpg", "A family physician checking on a happy baby, held by their smiling parent", "Stock photo")}
 <section class="reveal">
   <div class="container">
     <div class="card-grid">
@@ -504,7 +516,7 @@ pagesEn["pharmacy-services"] = {
   metaDesc: "Retail dispensing, vaccinations, and compliance packaging at NorthWay Pharmacy.",
   body: `
 ${pageHeader("Pharmacy Services", "Everything you need, close by.")}
-${photoBand("../assets/img/pharmacy-prescription.jpg", "A pharmacist preparing a bilingual prescription pickup")}
+${photoBand("../assets/img/pharmacy-prescription.jpg", "A pharmacist preparing a bilingual prescription pickup", "Stock photo")}
 <section class="reveal">
   <div class="container">
     <div class="card-grid">
@@ -520,7 +532,7 @@ ${photoBand("../assets/img/pharmacy-prescription.jpg", "A pharmacist preparing a
 
 <section class="reveal" id="long-term-care">
   <div class="container"><h2>Long-Term Care &amp; Retirement Home Services</h2></div>
-  ${photoBand("../assets/img/ltc-support.jpg", "A caregiver holding hands with a resident during a home visit")}
+  ${photoBand("../assets/img/ltc-support.jpg", "A caregiver holding hands with a resident during a home visit", "Stock photo")}
   <div class="container">
     <div class="card-grid">
       ${card(ICONS.box,"b-accent", "Easy-to-Follow Packaging", "Organized by resident, date, and time.")}
@@ -594,7 +606,7 @@ pagesEn.infusions = {
      email. A referral carries health information (Rules.md §1), so it never
      goes through this website. -->
 ${pageHeader("Iron Infusions", "By prescription, here in Cornwall.")}
-${photoBand("../assets/img/infusions-generated.jpg", "Generated image of a patient receiving infusion care from a clinician")}
+${photoBand("../assets/img/infusions-generated.jpg", "Generated image of a patient receiving infusion care from a clinician", "Illustration")}
 <section class="reveal">
   <div class="container">
     <h2>How it works</h2>
@@ -720,16 +732,19 @@ pagesEn.about = {
   body: `
 ${pageHeader("About Us", "The people behind NorthWay — and how to find us.")}
 <section class="reveal">
-  <div class="container hero-grid">
-    <div class="hero-text">
-      <!-- TODO: replace with the real practice story once provided -->
-      <p>Your family doctor, close to home.</p>
+  <div class="container home-split-grid">
+    <div class="home-split-text">
+      <!-- TODO: replace with the real practice story once provided. The
+           facts below all appear elsewhere on the site. -->
+      <h2>Your family doctor, close to home</h2>
+      <p>NorthWay Clinics is a family clinic at 111 Montreal Rd, Cornwall, Ontario, with care in English and French.</p>
+      <ul class="policy-list">
+        <li>Family medicine: check-ups, chronic care, and referrals.</li>
+        <li>Walk-in visits by appointment.</li>
+        <li>Iron infusions by prescription.</li>
+      </ul>
     </div>
-    <div class="hero-media hero-media--tall">
-      <div class="photo-frame">
-        <img src="../assets/img/about-stethoscope.jpg" alt="Close-up of a stethoscope, one of the everyday tools our clinicians use" width="900" height="1350">
-      </div>
-    </div>
+    <div class="photo-frame home-split-media about-media"><img src="../assets/img/about-stethoscope.jpg" alt="Close-up of a stethoscope, one of the everyday tools our clinicians use" width="900" height="1350"><span class="photo-tag">Stock photo</span></div>
   </div>
 </section>
 
@@ -922,7 +937,8 @@ pagesFr["enroll-now"] = {
   body: `
 ${pageHeader("S'inscrire", "Manifester votre intérêt avant l'ouverture.")}
 <section class="reveal">
-  <div class="container">
+  <div class="container enroll-grid">
+    <div>
     <h2>Inscription des nouveaux patients</h2>
     <form class="stack" id="register-form" novalidate>
       <div class="field"><label for="reg-for">Pour qui est-ce?</label><select id="reg-for" name="registeringFor" required><option value="">Choisir une option</option><option value="self">Moi-même</option><option value="dependent">Mon enfant ou une personne à charge</option></select><p class="hint">Un parent ou tuteur doit inscrire un enfant.</p></div>
@@ -937,6 +953,16 @@ ${pageHeader("S'inscrire", "Manifester votre intérêt avant l'ouverture.")}
       <p class="hint" id="form-error" hidden>Une erreur est survenue. Appelez le <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
     </form>
     <div class="callout info" id="form-confirmation" hidden><h2>Merci</h2><p>Votre demande d'inscription a été soumise. Nous communiquerons avec vous pour la prochaine étape.</p></div>
+    </div>
+    <aside class="enroll-aside">
+      <h3>Avant de commencer</h3>
+      <ul class="policy-list">
+        <li>Cela prend environ une minute.</li>
+        <li>Nous demandons seulement votre nom, votre genre, votre téléphone, votre courriel et votre adresse. Aucun renseignement de santé.</li>
+        <li>Notre personnel examine votre demande et vous contacte pour confirmer votre inscription.</li>
+      </ul>
+      <p class="hint">Des questions? Appelez le <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
+    </aside>
   </div>
 </section>
 `
@@ -989,7 +1015,7 @@ pagesFr["clinic-services"] = {
   metaDesc: "Médecine familiale, visites le jour même et soins urgents aux Cliniques NorthWay.",
   body: `
 ${pageHeader("Services de la clinique", "Médecine familiale et soins urgents.")}
-${photoBand("../assets/img/family-physician.jpg", "Un médecin de famille examine un bébé souriant, tenu par son parent")}
+${photoBand("../assets/img/family-physician.jpg", "Un médecin de famille examine un bébé souriant, tenu par son parent", "Photo de banque d'images")}
 <section class="reveal">
   <div class="container">
     <div class="card-grid">
@@ -1025,7 +1051,7 @@ pagesFr["pharmacy-services"] = {
   metaDesc: "Distribution de médicaments, vaccinations et emballage de conformité à la Pharmacie NorthWay.",
   body: `
 ${pageHeader("Services de la pharmacie", "Tout ce qu'il vous faut, juste à côté.")}
-${photoBand("../assets/img/pharmacy-prescription.jpg", "Un pharmacien préparant une ordonnance bilingue")}
+${photoBand("../assets/img/pharmacy-prescription.jpg", "Un pharmacien préparant une ordonnance bilingue", "Photo de banque d'images")}
 <section class="reveal">
   <div class="container">
     <div class="card-grid">
@@ -1041,7 +1067,7 @@ ${photoBand("../assets/img/pharmacy-prescription.jpg", "Un pharmacien préparant
 
 <section class="reveal" id="long-term-care">
   <div class="container"><h2>Services de soins de longue durée et résidences pour retraités</h2></div>
-  ${photoBand("../assets/img/ltc-support.jpg", "Une aidante tenant la main d'une résidente lors d'une visite à domicile")}
+  ${photoBand("../assets/img/ltc-support.jpg", "Une aidante tenant la main d'une résidente lors d'une visite à domicile", "Photo de banque d'images")}
   <div class="container">
     <div class="card-grid">
       ${card(ICONS.box,"b-accent", "Emballage facile à suivre", "Organisé par résident, date et heure.")}
@@ -1110,7 +1136,7 @@ pagesFr.infusions = {
 <!-- INTERNAL NOTE: working French translation, not certified — needs a
      review pass (Rules.md §2). Same open items as the English page. -->
 ${pageHeader("Perfusions de fer", "Sur ordonnance, ici à Cornwall.")}
-${photoBand("../assets/img/infusions-generated.jpg", "Image générée d'une patiente recevant une perfusion auprès d'une clinicienne")}
+${photoBand("../assets/img/infusions-generated.jpg", "Image générée d'une patiente recevant une perfusion auprès d'une clinicienne", "Illustration")}
 <section class="reveal">
   <div class="container">
     <h2>Comment ça fonctionne</h2>
@@ -1235,16 +1261,18 @@ pagesFr.about = {
   body: `
 ${pageHeader("À propos de nous", "Les gens derrière NorthWay — et comment nous trouver.")}
 <section class="reveal">
-  <div class="container hero-grid">
-    <div class="hero-text">
-      <!-- TODO: replace with the real practice story once provided -->
-      <p>Votre médecin de famille, près de chez vous.</p>
+  <div class="container home-split-grid">
+    <div class="home-split-text">
+      <!-- TODO : remplacer par l'histoire de la clinique une fois fournie. -->
+      <h2>Votre médecin de famille, près de chez vous</h2>
+      <p>Les Cliniques NorthWay sont une clinique familiale au 111 Montreal Rd, Cornwall (Ontario), avec des soins en français et en anglais.</p>
+      <ul class="policy-list">
+        <li>Médecine familiale : examens, suivi des maladies chroniques et orientations.</li>
+        <li>Visites le jour même sur rendez-vous.</li>
+        <li>Perfusions de fer sur ordonnance.</li>
+      </ul>
     </div>
-    <div class="hero-media hero-media--tall">
-      <div class="photo-frame">
-        <img src="../assets/img/about-stethoscope.jpg" alt="Gros plan d'un stéthoscope, un outil que nos cliniciens utilisent chaque jour" width="900" height="1350">
-      </div>
-    </div>
+    <div class="photo-frame home-split-media about-media"><img src="../assets/img/about-stethoscope.jpg" alt="Gros plan d'un stéthoscope, un outil que nos cliniciens utilisent chaque jour" width="900" height="1350"><span class="photo-tag">Photo de banque d'images</span></div>
   </div>
 </section>
 

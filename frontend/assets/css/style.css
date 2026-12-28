@@ -386,6 +386,14 @@ a.card:hover h3 { color: var(--accent); }
 .callout.warn h2, .callout.warn h3 { color: var(--warn); }
 .callout.info { background: var(--accent-light); border-color: #BFE0D3; }
 
+/* Enroll Now: form beside a short panel (design pass, inner pages) */
+.enroll-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; }
+.enroll-aside { background: var(--accent-light); border-radius: var(--radius); padding: 24px 26px; position: sticky; top: 120px; }
+.enroll-aside h3 { margin: 0 0 12px; color: var(--accent-dark); }
+.enroll-aside .policy-list { margin-bottom: 12px; }
+.enroll-aside .hint { margin: 0; color: var(--ink-soft); font-size: 16px; }
+@media (max-width: 860px) { .enroll-grid { grid-template-columns: 1fr; gap: 28px; } .enroll-aside { position: static; } }
+.about-media img { object-position: 50% 30%; }
 .policy-list { margin: 0 0 20px; padding-left: 22px; display: grid; gap: 10px; }
 .policy-list li { padding-left: 4px; }
 .callout h3 { margin-top: 0; }
