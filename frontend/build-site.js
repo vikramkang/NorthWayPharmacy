@@ -274,7 +274,7 @@ function infoRow(icon, label, value) {
 }
 
 function pageHeader(h1, lede) {
-  return `<div class="page-header"><div class="container"><h1>${h1}</h1><p class="lede">${lede}</p></div></div>`;
+  return `<div class="page-header"><div class="container"><h1>${h1}</h1>${lede ? `<p class="lede">${lede}</p>` : ""}</div></div>`;
 }
 
 // Photography note (see ProjectDocs/Rules.md §1a): these are the client's
@@ -397,9 +397,9 @@ pagesEn.index = {
 
 pagesEn["enroll-now"] = {
   title: "Enroll Now",
-  metaDesc: "Register interest in future NorthWay Clinics services in Cornwall, Ontario.",
+  metaDesc: "Enroll as a new patient at NorthWay Clinics in Cornwall, Ontario.",
   body: `
-${pageHeader("Enroll Now", "Pre-opening patient registration interest.")}
+${pageHeader("Enroll Now")}
 
 <section class="reveal">
   <div class="container">
@@ -924,7 +924,7 @@ pagesFr["enroll-now"] = {
   title: "S'inscrire",
   metaDesc: "Inscrivez-vous comme nouveau patient aux Cliniques NorthWay à Cornwall, en Ontario.",
   body: `
-${pageHeader("S'inscrire", "Manifester votre intérêt avant l'ouverture.")}
+${pageHeader("S'inscrire")}
 <section class="reveal">
   <div class="container">
     <h2>Inscription des nouveaux patients</h2>
