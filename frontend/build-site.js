@@ -475,7 +475,6 @@ ${photoBand("../assets/img/family-physician.jpg", "A family physician checking o
         <div class="icon-badge b-accent">${ICONS.stethoscope}</div>
         <h3>Family Physician Care</h3>
         <p>Check-ups, chronic care, and referrals.</p>
-        <p>Physician recruitment in progress</p>
       </div>
       <div class="card">
         <div class="icon-badge b-accent2">${ICONS.cross}</div>
@@ -992,7 +991,6 @@ ${photoBand("../assets/img/family-physician.jpg", "Un médecin de famille examin
         <div class="icon-badge b-accent">${ICONS.stethoscope}</div>
         <h3>Soins de médecine familiale</h3>
         <p>Bilans, gestion des maladies chroniques, orientations.</p>
-        <p>Accepte de nouveaux patients</p>
       </div>
       <div class="card">
         <div class="icon-badge b-accent2">${ICONS.cross}</div>
