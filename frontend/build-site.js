@@ -315,14 +315,6 @@ pagesEn.index = {
   </div>
 </section>
 
-<div class="trust-strip">
-  <div class="container trust-strip-row">
-    <span class="trust-item">${ICONS.person} Licensed physicians &amp; clinicians</span>
-    <span class="trust-item">${ICONS.bilingual} Bilingual: English &amp; French</span>
-    <span class="trust-item">${ICONS.stethoscope} Walk-in visits by appointment</span>
-    <span class="trust-item">${ICONS.pin} 111 Montreal Rd, Cornwall</span>
-  </div>
-</div>
 
 <section class="home-band reveal">
   <figure>
@@ -819,14 +811,6 @@ pagesFr.index = {
   </div>
 </section>
 
-<div class="trust-strip">
-  <div class="container trust-strip-row">
-    <span class="trust-item">${ICONS.person} Médecins et cliniciens agréés</span>
-    <span class="trust-item">${ICONS.bilingual} Bilingue : français et anglais</span>
-    <span class="trust-item">${ICONS.stethoscope} Visites le jour même sur rendez-vous</span>
-    <span class="trust-item">${ICONS.pin} 111 Montreal Rd, Cornwall</span>
-  </div>
-</div>
 
 <section class="home-band reveal">
   <figure>
