@@ -348,7 +348,7 @@ pagesEn.index = {
     <h2>Choose the care you need</h2>
     <ul class="home-list">
       <li><a href="clinic-services.html">Family &amp; Walk-In Clinic</a><span>Ongoing care from a family physician.</span></li>
-      <li><a href="walk-ins.html">Walk-Ins &amp; Urgent Care</a><span>Same-day visits by appointment. Call first.</span></li>
+      <li><a href="walk-ins.html">Walk-Ins &amp; Urgent Care</a><span>Same-day visits by appointment.</span></li>
       <li><a href="infusions.html">Iron Infusions</a><span>By prescription from your doctor.</span></li>
     </ul>
   </div>
@@ -852,7 +852,7 @@ pagesFr.index = {
     <h2>Choisissez les soins dont vous avez besoin</h2>
     <ul class="home-list">
       <li><a href="clinic-services.html">Clinique familiale et visites le jour même</a><span>Un suivi continu avec un médecin de famille.</span></li>
-      <li><a href="walk-ins.html">Visites le jour même et urgences</a><span>Visites le jour même sur rendez-vous. Appelez d'abord.</span></li>
+      <li><a href="walk-ins.html">Visites le jour même et urgences</a><span>Visites le jour même sur rendez-vous.</span></li>
       <li><a href="infusions.html">Perfusions de fer</a><span>Sur ordonnance de votre médecin.</span></li>
     </ul>
   </div>
