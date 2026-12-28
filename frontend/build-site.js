@@ -384,7 +384,6 @@ pagesEn.index = {
   <div class="container home-visit-grid">
     <div>
       <h2>Enroll as a new patient</h2>
-      <p>Registering takes about a minute. We contact you about the next step.</p>
     </div>
     <div class="home-visit-action">
       <a class="btn btn-primary" href="enroll-now.html">Enroll Now</a>
@@ -880,7 +879,6 @@ pagesFr.index = {
   <div class="container home-visit-grid">
     <div>
       <h2>Inscrivez-vous comme nouveau patient</h2>
-      <p>L'inscription prend environ une minute. Nous vous contactons pour la suite.</p>
     </div>
     <div class="home-visit-action">
       <a class="btn btn-primary" href="enroll-now.html">S'inscrire</a>
