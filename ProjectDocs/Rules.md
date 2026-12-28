@@ -70,6 +70,9 @@ these rules win over convenience or speed.
   `RETIRED_REDIRECTS`. Ask whether a new page can be a section of an existing
   one before adding another nav item. (Hamburger menu kicks in below 1100px;
   the French desktop nav has ~15px to spare, so re-measure it after any nav change.)
+- **No "Stock photo" badges.** Photos carry no label or watermark (client
+  decision 2026-12-27: badges hurt credibility). Rules.md §1a still applies:
+  no photo may be presented as a named NorthWay person.
 - **Scrolling no-show ribbon stays.** It sits above the header on every page
   (client decision, confirmed 2026-12-27 after a design pass removed it). The
   fee also appears on the Policies page and in the home page "Hours and fees".

@@ -612,6 +612,11 @@ the home page. Do not add registration-process or pre-opening copy. Every
 ("Stock photo"; the Infusions image is tagged "Illustration" because it is
 generated). Walk-Ins, Clinic Services, Policies, Privacy left as they are.
 
+**2026-12-27 — Photo badges removed.** Client: the "Stock photo" /
+"Illustration" badges hurt credibility and originality — removed from every
+photo (home hero, band, family-medicine, About, photoBand helper), CSS
+`.photo-tag` deleted. Do not add photo labels again.
+
 ## Next things likely to happen
 
 - Finish the backend registration endpoint + wire the frontend form to it.

@@ -283,7 +283,7 @@ function pageHeader(h1, lede) {
 // pipeline). Nothing here depicts a real, named NorthWay clinician; they're
 // generic/illustrative only.
 function photoBand(src, alt, tag) {
-  const badge = tag ? `<span class="photo-tag">${tag}</span>` : "";
+  const badge = tag ? `` : "";
   return `<div class="container"><div class="photo-frame photo-band"><img src="${src}" alt="${alt}" loading="lazy" width="1400" height="800">${badge}</div></div>`;
 }
 
@@ -311,7 +311,6 @@ pagesEn.index = {
     </div>
     <figure class="hero-feature-media">
       <div class="photo-frame"><img src="../assets/img/home-reception.jpg" alt="A receptionist greeting a patient at a clinic front desk" width="1400" height="513"></div>
-      <figcaption class="photo-tag">Stock photo</figcaption>
     </figure>
   </div>
 </section>
@@ -320,7 +319,7 @@ pagesEn.index = {
 <section class="home-band reveal">
   <figure>
     <img src="../assets/img/clinic-consultation.jpg" alt="A physician shaking hands with a patient in a consultation room" loading="lazy" width="1400" height="809">
-    <span class="photo-tag">Stock photo</span>
+    
   </figure>
 </section>
 
@@ -331,7 +330,7 @@ pagesEn.index = {
       <p>Check-ups, chronic care, and referrals with a family physician.</p>
       <p><a href="clinic-services.html">Clinic Services</a></p>
     </div>
-    <div class="photo-frame home-split-media"><img src="../assets/img/family-physician.jpg" alt="A family physician checking on a baby held by a smiling parent" loading="lazy" width="1400" height="912"><span class="photo-tag">Stock photo</span></div>
+    <div class="photo-frame home-split-media"><img src="../assets/img/family-physician.jpg" alt="A family physician checking on a baby held by a smiling parent" loading="lazy" width="1400" height="912"></div>
   </div>
 </section>
 
@@ -468,7 +467,7 @@ pagesEn["clinic-services"] = {
   metaDesc: "Family physician, walk-in, and urgent care services at NorthWay Clinics.",
   body: `
 ${pageHeader("Clinic Services", "Family medicine and urgent care.")}
-${photoBand("../assets/img/family-physician.jpg", "A family physician checking on a happy baby, held by their smiling parent", "Stock photo")}
+${photoBand("../assets/img/family-physician.jpg", "A family physician checking on a happy baby, held by their smiling parent")}
 <section class="reveal">
   <div class="container">
     <div class="card-grid">
@@ -504,7 +503,7 @@ pagesEn["pharmacy-services"] = {
   metaDesc: "Retail dispensing, vaccinations, and compliance packaging at NorthWay Pharmacy.",
   body: `
 ${pageHeader("Pharmacy Services", "Everything you need, close by.")}
-${photoBand("../assets/img/pharmacy-prescription.jpg", "A pharmacist preparing a bilingual prescription pickup", "Stock photo")}
+${photoBand("../assets/img/pharmacy-prescription.jpg", "A pharmacist preparing a bilingual prescription pickup")}
 <section class="reveal">
   <div class="container">
     <div class="card-grid">
@@ -520,7 +519,7 @@ ${photoBand("../assets/img/pharmacy-prescription.jpg", "A pharmacist preparing a
 
 <section class="reveal" id="long-term-care">
   <div class="container"><h2>Long-Term Care &amp; Retirement Home Services</h2></div>
-  ${photoBand("../assets/img/ltc-support.jpg", "A caregiver holding hands with a resident during a home visit", "Stock photo")}
+  ${photoBand("../assets/img/ltc-support.jpg", "A caregiver holding hands with a resident during a home visit")}
   <div class="container">
     <div class="card-grid">
       ${card(ICONS.box,"b-accent", "Easy-to-Follow Packaging", "Organized by resident, date, and time.")}
@@ -589,7 +588,7 @@ pagesEn.infusions = {
      email. A referral carries health information (Rules.md §1), so it never
      goes through this website. -->
 ${pageHeader("Iron Infusions", "By prescription, here in Cornwall.")}
-${photoBand("../assets/img/infusions-generated.jpg", "Generated image of a patient receiving infusion care from a clinician", "Illustration")}
+${photoBand("../assets/img/infusions-generated.jpg", "Generated image of a patient receiving infusion care from a clinician")}
 <section class="reveal">
   <div class="container">
     <h2>How it works</h2>
@@ -727,7 +726,7 @@ ${pageHeader("About Us", "The people behind NorthWay — and how to find us.")}
         <li>Iron infusions by prescription.</li>
       </ul>
     </div>
-    <div class="photo-frame home-split-media about-media"><img src="../assets/img/about-stethoscope.jpg" alt="Close-up of a stethoscope, one of the everyday tools our clinicians use" width="900" height="1350"><span class="photo-tag">Stock photo</span></div>
+    <div class="photo-frame home-split-media about-media"><img src="../assets/img/about-stethoscope.jpg" alt="Close-up of a stethoscope, one of the everyday tools our clinicians use" width="900" height="1350"></div>
   </div>
 </section>
 
@@ -830,7 +829,6 @@ pagesFr.index = {
     </div>
     <figure class="hero-feature-media">
       <div class="photo-frame"><img src="../assets/img/home-reception.jpg" alt="Une réceptionniste accueille une patiente au comptoir d'une clinique" width="1400" height="513"></div>
-      <figcaption class="photo-tag">Photo de banque d'images</figcaption>
     </figure>
   </div>
 </section>
@@ -839,7 +837,7 @@ pagesFr.index = {
 <section class="home-band reveal">
   <figure>
     <img src="../assets/img/clinic-consultation.jpg" alt="Un médecin serre la main d'un patient dans une salle de consultation" loading="lazy" width="1400" height="809">
-    <span class="photo-tag">Photo de banque d'images</span>
+    
   </figure>
 </section>
 
@@ -850,7 +848,7 @@ pagesFr.index = {
       <p>Examens, suivi des maladies chroniques et orientations avec un médecin de famille.</p>
       <p><a href="clinic-services.html">Nos services</a></p>
     </div>
-    <div class="photo-frame home-split-media"><img src="../assets/img/family-physician.jpg" alt="Une médecin de famille examine un bébé tenu par un parent souriant" loading="lazy" width="1400" height="912"><span class="photo-tag">Photo de banque d'images</span></div>
+    <div class="photo-frame home-split-media"><img src="../assets/img/family-physician.jpg" alt="Une médecin de famille examine un bébé tenu par un parent souriant" loading="lazy" width="1400" height="912"></div>
   </div>
 </section>
 
@@ -986,7 +984,7 @@ pagesFr["clinic-services"] = {
   metaDesc: "Médecine familiale, visites le jour même et soins urgents aux Cliniques NorthWay.",
   body: `
 ${pageHeader("Services de la clinique", "Médecine familiale et soins urgents.")}
-${photoBand("../assets/img/family-physician.jpg", "Un médecin de famille examine un bébé souriant, tenu par son parent", "Photo de banque d'images")}
+${photoBand("../assets/img/family-physician.jpg", "Un médecin de famille examine un bébé souriant, tenu par son parent")}
 <section class="reveal">
   <div class="container">
     <div class="card-grid">
@@ -1022,7 +1020,7 @@ pagesFr["pharmacy-services"] = {
   metaDesc: "Distribution de médicaments, vaccinations et emballage de conformité à la Pharmacie NorthWay.",
   body: `
 ${pageHeader("Services de la pharmacie", "Tout ce qu'il vous faut, juste à côté.")}
-${photoBand("../assets/img/pharmacy-prescription.jpg", "Un pharmacien préparant une ordonnance bilingue", "Photo de banque d'images")}
+${photoBand("../assets/img/pharmacy-prescription.jpg", "Un pharmacien préparant une ordonnance bilingue")}
 <section class="reveal">
   <div class="container">
     <div class="card-grid">
@@ -1038,7 +1036,7 @@ ${photoBand("../assets/img/pharmacy-prescription.jpg", "Un pharmacien préparant
 
 <section class="reveal" id="long-term-care">
   <div class="container"><h2>Services de soins de longue durée et résidences pour retraités</h2></div>
-  ${photoBand("../assets/img/ltc-support.jpg", "Une aidante tenant la main d'une résidente lors d'une visite à domicile", "Photo de banque d'images")}
+  ${photoBand("../assets/img/ltc-support.jpg", "Une aidante tenant la main d'une résidente lors d'une visite à domicile")}
   <div class="container">
     <div class="card-grid">
       ${card(ICONS.box,"b-accent", "Emballage facile à suivre", "Organisé par résident, date et heure.")}
@@ -1102,7 +1100,7 @@ pagesFr.infusions = {
 <!-- INTERNAL NOTE: working French translation, not certified — needs a
      review pass (Rules.md §2). Same open items as the English page. -->
 ${pageHeader("Perfusions de fer", "Sur ordonnance, ici à Cornwall.")}
-${photoBand("../assets/img/infusions-generated.jpg", "Image générée d'une patiente recevant une perfusion auprès d'une clinicienne", "Illustration")}
+${photoBand("../assets/img/infusions-generated.jpg", "Image générée d'une patiente recevant une perfusion auprès d'une clinicienne")}
 <section class="reveal">
   <div class="container">
     <h2>Comment ça fonctionne</h2>
@@ -1238,7 +1236,7 @@ ${pageHeader("À propos de nous", "Les gens derrière NorthWay — et comment no
         <li>Perfusions de fer sur ordonnance.</li>
       </ul>
     </div>
-    <div class="photo-frame home-split-media about-media"><img src="../assets/img/about-stethoscope.jpg" alt="Gros plan d'un stéthoscope, un outil que nos cliniciens utilisent chaque jour" width="900" height="1350"><span class="photo-tag">Photo de banque d'images</span></div>
+    <div class="photo-frame home-split-media about-media"><img src="../assets/img/about-stethoscope.jpg" alt="Gros plan d'un stéthoscope, un outil que nos cliniciens utilisent chaque jour" width="900" height="1350"></div>
   </div>
 </section>
 
