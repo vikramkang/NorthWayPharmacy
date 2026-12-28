@@ -569,11 +569,6 @@ ${pageHeader("Walk-Ins", "Appointment required for walk-in visits.")}
         <h3>Urgent, during our hours</h3>
         <p>Call <a href="tel:+16476731718">+1 647 673 1718</a> — often same-day.</p>
       </div>
-      <div class="card">
-        <div class="icon-badge b-accent2">${ICONS.moon}</div>
-        <h3>Outside of our hours</h3>
-        <p>Call Health811 (8-1-1), any time.</p>
-      </div>
     </div>
 
     <p class="hint" style="margin-top:24px;">Don't email for anything urgent — call instead.</p>
@@ -1091,11 +1086,6 @@ ${pageHeader("Visites le jour même", "Rendez-vous requis pour les visites le jo
         <div class="icon-badge b-accent">${ICONS.alarm}</div>
         <h3>Urgent, pendant nos heures</h3>
         <p>Appelez le <a href="tel:+16476731718">+1 647 673 1718</a> — souvent le jour même.</p>
-      </div>
-      <div class="card">
-        <div class="icon-badge b-accent2">${ICONS.moon}</div>
-        <h3>En dehors de nos heures</h3>
-        <p>Composez Health811 (8-1-1), en tout temps.</p>
       </div>
     </div>
 
