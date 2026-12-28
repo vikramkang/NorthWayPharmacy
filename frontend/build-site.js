@@ -321,7 +321,6 @@ pagesEn.index = {
   <figure>
     <img src="../assets/img/clinic-consultation.jpg" alt="A physician shaking hands with a patient in a consultation room" loading="lazy" width="1400" height="809">
     <span class="photo-tag">Stock photo</span>
-    <figcaption><strong>Montreal Road, Cornwall.</strong> The clinic is beside the Montreal Rd. &amp; Lawrence bus stop.</figcaption>
   </figure>
 </section>
 
@@ -846,7 +845,6 @@ pagesFr.index = {
   <figure>
     <img src="../assets/img/clinic-consultation.jpg" alt="Un médecin serre la main d'un patient dans une salle de consultation" loading="lazy" width="1400" height="809">
     <span class="photo-tag">Photo de banque d'images</span>
-    <figcaption><strong>Montreal Road, Cornwall.</strong> La clinique est à côté de l'arrêt d'autobus Montreal Rd. &amp; Lawrence.</figcaption>
   </figure>
 </section>
 
