@@ -386,6 +386,10 @@ a.card:hover h3 { color: var(--accent); }
 .callout.warn h2, .callout.warn h3 { color: var(--warn); }
 .callout.info { background: var(--accent-light); border-color: #BFE0D3; }
 
+.policy-list { margin: 0 0 20px; padding-left: 22px; display: grid; gap: 10px; }
+.policy-list li { padding-left: 4px; }
+.callout h3 { margin-top: 0; }
+.callout + p { margin-top: 20px; }
 table.hours { border-collapse: collapse; width: 100%; max-width: 420px; }
 table.hours td, table.hours th { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; }
 

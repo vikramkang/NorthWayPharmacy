@@ -73,11 +73,13 @@ these rules win over convenience or speed.
 - **Scrolling no-show ribbon stays.** It sits above the header on every page
   (client decision, confirmed 2026-12-27 after a design pass removed it). The
   fee also appears on the Policies page and in the home page "Hours and fees".
-- **Policies page** (`policies.html`): Late Cancellation & No-Show (fee in
-  `NO_SHOW_FEE`, currently $50 CAD / 24h notice — fee confirmed by the client
-  2026-12-27; the 24h notice period still came from maplecures.ca) and Respectful Environment (generic
-  draft wording, needs client approval). A Prescription Refill policy is not
-  included while pharmacy is hidden.
+- **Policies page** (`policies.html`): three policies, wording adapted from the
+  client's other clinic maplecures.ca (same owner, client request 2026-12-27):
+  Late Cancellation & No-Show (fee in `NO_SHOW_FEE`, $50 CAD / 24h notice),
+  Prescription & Medication Refill (5 working days; renewals may need an
+  appointment; same-day not guaranteed), Respectful Environment. Anchors:
+  `#late-cancellation`, `#prescription-refill`, `#respectful-environment`.
+  The French is a working translation.
 - **Hours:** Mon–Sat 12:00 pm – 8:00 pm, Sunday closed. Hours appear in the
   footer, the home page "Hours and fees" list, and the About Us table (EN + FR)
   — change all together.

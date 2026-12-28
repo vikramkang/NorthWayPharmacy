@@ -591,6 +591,16 @@ T strings, CSS, Pause/Play JS, from commit ab2856a~1). "Opening soon" now
 appears exactly once: a `.hero-kicker` line above the home page h1 (EN/FR).
 Nowhere else may the site say the clinic is not open. Rules.md updated.
 
+**2026-12-27 — Policies from MapleCures.** Client: maplecures.ca is their
+other clinic — reuse its policies. The site is a JS app (WebFetch sees only
+the title); read it in Orca's browser. Policies there are three PNG posters
+(Late Cancellation.png, Precription refill.png, Respectful Policy.png); text
+transcribed and re-set as HTML on policies.html, EN + FR (working translation).
+Fee stays NorthWay's $50 (MapleCures: $80). New `#prescription-refill` section
+and `.policy-list` style. Competitor noted: devmedmedicalcentre.ca (Cornwall) —
+text-only, no photos, no policies, no hours; forms frame everything as a
+"request, not a booking".
+
 ## Next things likely to happen
 
 - Finish the backend registration endpoint + wire the frontend form to it.

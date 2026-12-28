@@ -645,27 +645,54 @@ ${photoBand("../assets/img/infusions-generated.jpg", "Generated image of a patie
 
 pagesEn.policies = {
   title: "Policies",
-  metaDesc: "Clinic policies at NorthWay Clinics: late cancellation and no-show, and our respectful environment policy.",
+  metaDesc: "NorthWay Clinics policies: late cancellation and no-show, prescription and medication refills, and our respectful environment policy.",
   body: `
-<!-- INTERNAL NOTE: policy wording is a draft based on the client's other site
-     (fee/notice) plus generic respectful-environment language. Needs client
-     review/approval before launch. See ProjectDocs/Rules.md. -->
+<!-- Policies adapted 2026-12-27 from the client's other clinic, maplecures.ca
+     (same owner; its policies are branded images, re-set here as text).
+     Fee comes from NO_SHOW_FEE ($50 for NorthWay; MapleCures charges $80). -->
 ${pageHeader("Policies", "Please review before your visit.")}
 <section class="reveal" id="late-cancellation">
   <div class="container">
     <h2>Late Cancellation &amp; No-Show</h2>
+    <p>Need to cancel or reschedule your appointment? Let us know. We kindly ask that you provide at least <strong>24 hours’ notice</strong> if you need to cancel or reschedule. This allows us to offer the appointment slot to another patient in need.</p>
     <div class="callout warn">
-      <p>Cancellations with less than <strong>24 hours’ notice</strong>, or missed appointments without prior notice, may be subject to a <strong>${NO_SHOW_FEE.en} no-show fee</strong>.</p>
+      <h3>Please note</h3>
+      <p>Cancellations made with less than 24 hours’ notice, or missed appointments without prior notice, may be subject to a <strong>${NO_SHOW_FEE.en} no-show fee</strong>.</p>
     </div>
-    <p>We ask for at least 24 hours’ notice to cancel or reschedule, so we can offer your time to another patient. To cancel, call <a href="tel:+16476731718">+1 647 673 1718</a> or email <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>.</p>
+    <p>To cancel or reschedule, call <a href="tel:+16476731718">+1 647 673 1718</a> or email <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>. Thank you for helping us care for our community.</p>
+  </div>
+</section>
+
+<section class="reveal" id="prescription-refill">
+  <div class="container">
+    <h2>Prescription &amp; Medication Refill</h2>
+    <ul class="policy-list">
+      <li>Please allow at least <strong>5 working days</strong> for prescription refills.</li>
+      <li>Prescription renewals may require <strong>an appointment</strong> with your healthcare provider, depending on your medical condition.</li>
+      <li>Please request refills <strong>before your medication runs out</strong> to avoid any interruption in your treatment.</li>
+    </ul>
+    <div class="callout warn">
+      <h3>Please note</h3>
+      <p>Same-day prescription refills are not guaranteed. Please plan ahead and submit your request early.</p>
+    </div>
   </div>
 </section>
 
 <section class="reveal" id="respectful-environment">
   <div class="container">
     <h2>Respectful Environment</h2>
-    <p>Everyone who walks through our doors deserves to feel safe and welcome. We do not tolerate abusive language, threats, harassment, or discrimination toward our staff or other patients.</p>
-    <p>Behaviour of this kind may result in being asked to leave, and in the clinic ending the care relationship.</p>
+    <p>Creating a safe, welcoming space for everyone. We kindly ask everyone to:</p>
+    <ul class="policy-list">
+      <li>Use calm and respectful language, and communicate in a way that helps maintain a safe and welcoming clinic environment.</li>
+      <li>Be patient and considerate, as wait times and urgent patient needs may occasionally affect scheduling and service times.</li>
+      <li>Respect personal space, privacy, and clinic procedures, and follow staff directions when requested.</li>
+      <li>Help us maintain a positive environment free from disruptive, threatening, abusive, or discriminatory behaviour.</li>
+    </ul>
+    <div class="callout warn">
+      <h3>Please note</h3>
+      <p>Abusive language, harassment, discrimination, threats, intimidation, aggressive behaviour, or any other inappropriate conduct will not be tolerated and may result in refusal of service or further action as necessary.</p>
+    </div>
+    <p>Thank you for helping us provide a respectful environment for our community.</p>
   </div>
 </section>
 `
@@ -1134,27 +1161,53 @@ ${photoBand("../assets/img/infusions-generated.jpg", "Image générée d'une pat
 
 pagesFr.policies = {
   title: "Politiques",
-  metaDesc: "Politiques des Cliniques NorthWay : annulation tardive et absence, et politique d'un environnement respectueux.",
+  metaDesc: "Politiques des Cliniques NorthWay : annulation tardive et absence, renouvellement d'ordonnances et de médicaments, et environnement respectueux.",
   body: `
-<!-- INTERNAL NOTE: policy wording is a draft based on the client's other site
-     (fee/notice) plus generic respectful-environment language. Needs client
-     review/approval before launch. See ProjectDocs/Rules.md. -->
+<!-- Traduction de travail des politiques de maplecures.ca (même propriétaire),
+     non certifiée — voir Rules.md §2. Frais : NO_SHOW_FEE. -->
 ${pageHeader("Politiques", "À lire avant votre visite.")}
 <section class="reveal" id="late-cancellation">
   <div class="container">
     <h2>Annulation tardive et absence</h2>
+    <p>Vous devez annuler ou reporter votre rendez-vous? Dites-le-nous. Nous vous demandons de nous donner un préavis d’au moins <strong>24 heures</strong> pour annuler ou reporter un rendez-vous. Cela nous permet d’offrir la plage horaire à un autre patient qui en a besoin.</p>
     <div class="callout warn">
-      <p>Toute annulation faite moins de <strong>24 heures à l’avance</strong>, ou tout rendez-vous manqué sans préavis, peut entraîner des <strong>frais de ${NO_SHOW_FEE.fr} pour absence</strong>.</p>
+      <h3>Veuillez noter</h3>
+      <p>Toute annulation faite moins de 24 heures à l’avance, ou tout rendez-vous manqué sans préavis, peut entraîner des <strong>frais de ${NO_SHOW_FEE.fr} pour absence</strong>.</p>
     </div>
-    <p>Nous demandons un préavis d’au moins 24 heures pour annuler ou reporter un rendez-vous, afin de pouvoir offrir votre place à un autre patient. Pour annuler, appelez le <a href="tel:+16476731718">+1 647 673 1718</a> ou écrivez à <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>.</p>
+    <p>Pour annuler ou reporter un rendez-vous, appelez le <a href="tel:+16476731718">+1 647 673 1718</a> ou écrivez à <a href="mailto:info@northwayclinics.ca">info@northwayclinics.ca</a>. Merci de nous aider à prendre soin de notre communauté.</p>
+  </div>
+</section>
+
+<section class="reveal" id="prescription-refill">
+  <div class="container">
+    <h2>Renouvellement d’ordonnances et de médicaments</h2>
+    <ul class="policy-list">
+      <li>Veuillez prévoir au moins <strong>5 jours ouvrables</strong> pour le renouvellement d’une ordonnance.</li>
+      <li>Le renouvellement d’une ordonnance peut exiger <strong>un rendez-vous</strong> avec votre fournisseur de soins, selon votre état de santé.</li>
+      <li>Veuillez demander le renouvellement <strong>avant d’épuiser vos médicaments</strong> pour éviter toute interruption de votre traitement.</li>
+    </ul>
+    <div class="callout warn">
+      <h3>Veuillez noter</h3>
+      <p>Le renouvellement le jour même n’est pas garanti. Veuillez planifier à l’avance et soumettre votre demande tôt.</p>
+    </div>
   </div>
 </section>
 
 <section class="reveal" id="respectful-environment">
   <div class="container">
     <h2>Environnement respectueux</h2>
-    <p>Toute personne qui franchit nos portes mérite de se sentir en sécurité et la bienvenue. Nous ne tolérons ni propos injurieux, ni menaces, ni harcèlement, ni discrimination envers notre personnel ou les autres patients.</p>
-    <p>Un tel comportement peut entraîner une demande de quitter les lieux et la fin de la relation de soins avec la clinique.</p>
+    <p>Un espace sûr et accueillant pour tous. Nous demandons à chacun de :</p>
+    <ul class="policy-list">
+      <li>Utiliser un langage calme et respectueux, et communiquer de façon à maintenir un environnement sûr et accueillant à la clinique.</li>
+      <li>Faire preuve de patience et de considération, car les temps d’attente et les besoins urgents d’autres patients peuvent parfois modifier l’horaire et les délais de service.</li>
+      <li>Respecter l’espace personnel, la vie privée et les procédures de la clinique, et suivre les directives du personnel lorsqu’on le demande.</li>
+      <li>Nous aider à maintenir un environnement positif, exempt de comportements perturbateurs, menaçants, abusifs ou discriminatoires.</li>
+    </ul>
+    <div class="callout warn">
+      <h3>Veuillez noter</h3>
+      <p>Les propos injurieux, le harcèlement, la discrimination, les menaces, l’intimidation, les comportements agressifs ou toute autre conduite inappropriée ne seront pas tolérés et peuvent entraîner un refus de service ou d’autres mesures, au besoin.</p>
+    </div>
+    <p>Merci de nous aider à offrir un environnement respectueux à notre communauté.</p>
   </div>
 </section>
 `
