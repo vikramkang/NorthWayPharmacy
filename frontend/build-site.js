@@ -373,7 +373,7 @@ pagesEn.index = {
       <p>By bus: Cornwall Transit Route 7 — Montreal, stop Montreal Rd. &amp; Lawrence (Port Theatre).</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2" target="_blank" rel="noopener">Get Directions</a>
-        <a class="btn btn-secondary" href="https://waytogo.cornwall.ca/" target="_blank" rel="noopener">Plan a Transit Trip</a>
+        <a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2&amp;travelmode=transit" target="_blank" rel="noopener">Plan a Transit Trip</a>
       </div>
     </div>
     <div class="map-frame"><iframe title="Map showing NorthWay Clinics at 111 Montreal Rd, Cornwall, Ontario K6H 1B2" src="https://www.google.com/maps?q=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
@@ -743,9 +743,9 @@ ${pageHeader("About Us", "The people behind NorthWay — and how to find us.")}
         <h3>Getting here by Cornwall Transit</h3>
         <p>The nearest mapped bus stop is <strong>Montreal Rd. &amp; Lawrence (Port Theatre)</strong>, beside 111 Montreal Road.</p>
         <p>Look for Cornwall Transit <strong>Route 7 — Montreal</strong>. After leaving the stop, proceed along Montreal Road toward the clinic entrance.</p>
-        <p>For live stop locations and the latest schedule, use the Cornwall Transit trip planner or Route 7 schedule.</p>
+        <p>Tap Plan a Transit Trip for bus directions to the clinic from where you are. For the latest schedule, see the Route 7 schedule.</p>
         <div class="btn-row">
-          <a class="btn btn-secondary" href="https://waytogo.cornwall.ca/" target="_blank" rel="noopener">Plan a Transit Trip</a>
+          <a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2&amp;travelmode=transit" target="_blank" rel="noopener">Plan a Transit Trip</a>
           <a class="btn btn-secondary" href="https://www.cornwall.ca/en/public-safety-transportation/transit/routes-and-schedules/" target="_blank" rel="noopener">Route 7 Schedule</a>
         </div>
       </div>
@@ -869,7 +869,7 @@ pagesFr.index = {
       <p>En autobus : itinéraire 7 — Montreal de Cornwall Transit, arrêt Montreal Rd. &amp; Lawrence (Port Theatre).</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2" target="_blank" rel="noopener">Obtenir l'itinéraire</a>
-        <a class="btn btn-secondary" href="https://waytogo.cornwall.ca/" target="_blank" rel="noopener">Planifier un trajet</a>
+        <a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2&amp;travelmode=transit" target="_blank" rel="noopener">Planifier un trajet</a>
       </div>
     </div>
     <div class="map-frame"><iframe title="Carte montrant les Cliniques NorthWay au 111 Montreal Rd, Cornwall (Ontario) K6H 1B2" src="https://www.google.com/maps?q=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
@@ -1233,9 +1233,9 @@ ${pageHeader("À propos de nous", "Les gens derrière NorthWay — et comment no
         <h3>Se rendre en transport en commun</h3>
         <p>L'arrêt cartographié le plus près est <strong>Montreal Rd. &amp; Lawrence (Port Theatre)</strong>, à côté du 111 Montreal Road.</p>
         <p>Recherchez l'<strong>itinéraire 7 — Montreal</strong> de Cornwall Transit. Après avoir quitté l'arrêt, continuez sur Montreal Road jusqu'à l'entrée de la clinique.</p>
-        <p>Pour les emplacements en direct et les horaires à jour, utilisez le planificateur Cornwall Transit ou l'horaire de l'itinéraire 7.</p>
+        <p>Touchez Planifier un trajet pour obtenir l'itinéraire en autobus jusqu'à la clinique depuis votre position. Pour l'horaire à jour, consultez l'horaire de l'itinéraire 7.</p>
         <div class="btn-row">
-          <a class="btn btn-secondary" href="https://waytogo.cornwall.ca/" target="_blank" rel="noopener">Planifier un trajet</a>
+          <a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=111+Montreal+Rd,+Cornwall,+Ontario+K6H+1B2&amp;travelmode=transit" target="_blank" rel="noopener">Planifier un trajet</a>
           <a class="btn btn-secondary" href="https://www.cornwall.ca/en/public-safety-transportation/transit/routes-and-schedules/" target="_blank" rel="noopener">Horaire de l'itinéraire 7</a>
         </div>
       </div>
