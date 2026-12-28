@@ -605,9 +605,9 @@ text-only, no photos, no policies, no hours; forms frame everything as a
 only the ribbon's clipped text, which is by design. Fixes by eye: About Us
 top had one line beside a tall photo — now a short factual intro + 3-item
 list (all facts already on the site; practice story still TODO). Enroll Now
-form was a narrow column with an empty right half — now `.enroll-grid` with a
-sticky "Before you start" panel (about a minute; name/gender/phone/email/
-address only, no health information; staff review and contact you). Every
+form: a "Before you start" panel was added, then removed the same day — the
+client had already refused "takes about a minute / we contact you" wording on
+the home page. Do not add registration-process or pre-opening copy. Every
 `photoBand` photo now carries the same `.photo-tag` badge as the home page
 ("Stock photo"; the Infusions image is tagged "Illustration" because it is
 generated). Walk-Ins, Clinic Services, Policies, Privacy left as they are.

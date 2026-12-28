@@ -402,8 +402,7 @@ pagesEn["enroll-now"] = {
 ${pageHeader("Enroll Now", "Pre-opening patient registration interest.")}
 
 <section class="reveal">
-  <div class="container enroll-grid">
-    <div>
+  <div class="container">
     <h2>New Patient Registration</h2>
     <form class="stack" id="register-form" novalidate>
       <div class="field"><label for="reg-for">Who is this for?</label><select id="reg-for" name="registeringFor" required><option value="">Select one</option><option value="self">Myself</option><option value="dependent">My child or a dependent</option></select><p class="hint">A parent or guardian must register a child.</p></div>
@@ -418,16 +417,6 @@ ${pageHeader("Enroll Now", "Pre-opening patient registration interest.")}
       <p class="hint" id="form-error" hidden>Something went wrong. Please call <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
     </form>
     <div class="callout info" id="form-confirmation" hidden><h2>Thank you</h2><p>Your registration request has been submitted. We will contact you about the next step.</p></div>
-    </div>
-    <aside class="enroll-aside">
-      <h3>Before you start</h3>
-      <ul class="policy-list">
-        <li>It takes about a minute.</li>
-        <li>We ask for your name, gender, phone, email, and address only. No health information.</li>
-        <li>Staff review your request and contact you to confirm your registration.</li>
-      </ul>
-      <p class="hint">Questions? Call <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
-    </aside>
   </div>
 </section>
 `
@@ -937,8 +926,7 @@ pagesFr["enroll-now"] = {
   body: `
 ${pageHeader("S'inscrire", "Manifester votre intérêt avant l'ouverture.")}
 <section class="reveal">
-  <div class="container enroll-grid">
-    <div>
+  <div class="container">
     <h2>Inscription des nouveaux patients</h2>
     <form class="stack" id="register-form" novalidate>
       <div class="field"><label for="reg-for">Pour qui est-ce?</label><select id="reg-for" name="registeringFor" required><option value="">Choisir une option</option><option value="self">Moi-même</option><option value="dependent">Mon enfant ou une personne à charge</option></select><p class="hint">Un parent ou tuteur doit inscrire un enfant.</p></div>
@@ -953,16 +941,6 @@ ${pageHeader("S'inscrire", "Manifester votre intérêt avant l'ouverture.")}
       <p class="hint" id="form-error" hidden>Une erreur est survenue. Appelez le <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
     </form>
     <div class="callout info" id="form-confirmation" hidden><h2>Merci</h2><p>Votre demande d'inscription a été soumise. Nous communiquerons avec vous pour la prochaine étape.</p></div>
-    </div>
-    <aside class="enroll-aside">
-      <h3>Avant de commencer</h3>
-      <ul class="policy-list">
-        <li>Cela prend environ une minute.</li>
-        <li>Nous demandons seulement votre nom, votre genre, votre téléphone, votre courriel et votre adresse. Aucun renseignement de santé.</li>
-        <li>Notre personnel examine votre demande et vous contacte pour confirmer votre inscription.</li>
-      </ul>
-      <p class="hint">Des questions? Appelez le <a href="tel:+16476731718">+1 647 673 1718</a>.</p>
-    </aside>
   </div>
 </section>
 `
